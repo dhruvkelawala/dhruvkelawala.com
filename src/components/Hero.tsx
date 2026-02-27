@@ -1,113 +1,7 @@
-import { useRef, useMemo, useEffect } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 
-// Particle field that reacts to mouse
-function Particles({ count = 2000 }: { count?: number }) {
-  const meshRef = useRef<THREE.Points>(null)
-
-  const mouse = useRef({ x: 0, y: 0 })
-  const target = useRef({ x: 0, y: 0 })
-
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      mouse.current.x = (e.clientX / window.innerWidth - 0.5) * 2
-      mouse.current.y = -(e.clientY / window.innerHeight - 0.5) * 2
-    }
-    window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
-  }, [])
-
-  const [positions, sizes] = useMemo(() => {
-    const positions = new Float32Array(count * 3)
-    const sizes = new Float32Array(count)
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 20
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 20
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 10
-      sizes[i] = Math.random() * 2 + 0.5
-    }
-    return [positions, sizes]
-  }, [count])
-
-  useFrame((state) => {
-    if (!meshRef.current) return
-    const t = state.clock.elapsedTime
-
-    // Smooth follow mouse
-    target.current.x += (mouse.current.x - target.current.x) * 0.05
-    target.current.y += (mouse.current.y - target.current.y) * 0.05
-
-    meshRef.current.rotation.y = target.current.x * 0.2 + t * 0.02
-    meshRef.current.rotation.x = -target.current.y * 0.1 + Math.sin(t * 0.1) * 0.05
-
-    // Animate individual particles
-    const positions = meshRef.current.geometry.attributes.position.array as Float32Array
-    for (let i = 0; i < count; i++) {
-      positions[i * 3 + 1] += Math.sin(t * 0.5 + i * 0.01) * 0.001
-    }
-    meshRef.current.geometry.attributes.position.needsUpdate = true
-  })
-
-  const geometry = useMemo(() => {
-    const geo = new THREE.BufferGeometry()
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    geo.setAttribute('size', new THREE.BufferAttribute(sizes, 1))
-    return geo
-  }, [positions, sizes])
-
-  return (
-    <points ref={meshRef} geometry={geometry}>
-      <pointsMaterial
-        size={0.03}
-        color="#00ff88"
-        transparent
-        opacity={0.6}
-        sizeAttenuation
-        depthWrite={false}
-      />
-    </points>
-  )
-}
-
-// Floating geometric ring
-function GeometricRing() {
-  const meshRef = useRef<THREE.Mesh>(null)
-
-  useFrame((state) => {
-    if (!meshRef.current) return
-    const t = state.clock.elapsedTime
-    meshRef.current.rotation.x = t * 0.15
-    meshRef.current.rotation.z = t * 0.08
-    meshRef.current.position.y = Math.sin(t * 0.5) * 0.15
-  })
-
-  return (
-    <mesh ref={meshRef} position={[3.5, 0, -2]}>
-      <torusGeometry args={[1.2, 0.015, 16, 100]} />
-      <meshBasicMaterial color="#00ff88" transparent opacity={0.15} />
-    </mesh>
-  )
-}
-
-function SmallRing() {
-  const meshRef = useRef<THREE.Mesh>(null)
-
-  useFrame((state) => {
-    if (!meshRef.current) return
-    const t = state.clock.elapsedTime
-    meshRef.current.rotation.y = t * 0.2
-    meshRef.current.rotation.x = t * 0.12
-  })
-
-  return (
-    <mesh ref={meshRef} position={[-3, -0.5, -1]}>
-      <torusGeometry args={[0.6, 0.01, 16, 60]} />
-      <meshBasicMaterial color="#ff6b35" transparent opacity={0.2} />
-    </mesh>
-  )
-}
+const HeroCanvas = lazy(() => import('./HeroCanvas'))
 
 export default function Hero() {
   const headingRef = useRef<HTMLDivElement>(null)
@@ -146,16 +40,9 @@ export default function Hero() {
     >
       {/* 3D Canvas */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-        <Canvas
-          camera={{ position: [0, 0, 6], fov: 75 }}
-          style={{ background: 'transparent' }}
-          gl={{ antialias: true, alpha: true }}
-        >
-          <Particles count={1800} />
-          <GeometricRing />
-          <SmallRing />
-          <ambientLight intensity={0.5} />
-        </Canvas>
+        <Suspense fallback={null}>
+          <HeroCanvas />
+        </Suspense>
       </div>
 
       {/* Gradient vignette */}
@@ -197,7 +84,7 @@ export default function Hero() {
           dhruvkelawala.com
         </p>
 
-        <div ref={headingRef} style={{ opacity: 0 }}>
+        <div ref={headingRef} style={{ opacity: 0, willChange: 'transform, opacity', transform: 'translateZ(0)' }}>
           <h1
             className="font-display"
             style={{
@@ -213,9 +100,9 @@ export default function Hero() {
           </h1>
         </div>
 
-        <div ref={subRef} style={{ opacity: 0, maxWidth: 520 }}>
+        <div ref={subRef} style={{ opacity: 0, maxWidth: 520, willChange: 'transform, opacity', transform: 'translateZ(0)' }}>
           <p style={{ fontSize: 18, lineHeight: 1.7, color: 'var(--dim)', fontWeight: 400 }}>
-            Building agent-native products that feel invisible.{' '}
+            Building agent-native products that feel invisible.{" "}
             <span style={{ color: 'var(--text)', fontWeight: 500 }}>Sleep? What is that?</span>
           </p>
           <p style={{ fontSize: 14, color: 'var(--dim)', marginTop: 8, fontWeight: 300 }}>
@@ -223,7 +110,7 @@ export default function Hero() {
           </p>
         </div>
 
-        <div ref={ctaRef} style={{ opacity: 0, marginTop: 40, display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+        <div ref={ctaRef} style={{ opacity: 0, marginTop: 40, display: 'flex', gap: 16, flexWrap: 'wrap', willChange: 'transform, opacity', transform: 'translateZ(0)' }}>
           <a
             href="#work"
             data-cursor-hover

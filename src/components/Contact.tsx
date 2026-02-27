@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 
 interface Link {
   label: string
@@ -13,22 +13,50 @@ const LINKS: Link[] = [
   { label: 'linkedin', href: 'https://linkedin.com/in/dhruvkelawala', handle: 'dhruvkelawala', desc: 'the professional one' },
 ]
 
-function MagneticButton({ link }: { link: Link }) {
+const MagneticButton = memo(function MagneticButton({ link }: { link: Link }) {
   const btnRef = useRef<HTMLAnchorElement>(null)
-  const [pos, setPos] = useState({ x: 0, y: 0 })
+  const rafRef = useRef<number | null>(null)
+  const latest = useRef({ x: 0, y: 0, rect: null as DOMRect | null })
   const [hovered, setHovered] = useState(false)
 
-  const onMouseMove = (e: React.MouseEvent) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    setPos({ x: x * 0.3, y: y * 0.3 })
-  }
+  const update = useCallback(() => {
+    const rect = latest.current.rect
+    if (!rect || !btnRef.current) {
+      rafRef.current = null
+      return
+    }
+    const x = latest.current.x - rect.left - rect.width / 2
+    const y = latest.current.y - rect.top - rect.height / 2
+    btnRef.current.style.transform = `translate3d(${x * 0.3}px, ${y * 0.3}px, 0)`
+    rafRef.current = null
+  }, [])
 
-  const onMouseLeave = () => {
-    setPos({ x: 0, y: 0 })
+  const onMouseMove = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
+    latest.current = {
+      x: e.clientX,
+      y: e.clientY,
+      rect: e.currentTarget.getBoundingClientRect(),
+    }
+
+    if (rafRef.current === null) {
+      rafRef.current = requestAnimationFrame(update)
+    }
+  }, [update])
+
+  const onMouseLeave = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
+    }
+    if (btnRef.current) {
+      btnRef.current.style.transform = 'translate3d(0, 0, 0)'
+    }
     setHovered(false)
-  }
+  }, [])
+
+  useEffect(() => () => {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
+  }, [])
 
   return (
     <a
@@ -47,11 +75,12 @@ function MagneticButton({ link }: { link: Link }) {
         border: '1px solid',
         borderColor: hovered ? 'var(--accent)' : 'var(--border)',
         textDecoration: 'none',
-        transform: `translate(${pos.x}px, ${pos.y}px)`,
+        transform: 'translate3d(0, 0, 0)',
         transition: 'transform 0.15s ease, border-color 0.2s, background 0.2s',
         background: hovered ? 'var(--accent-dim)' : 'var(--surface)',
         flex: 1,
         minWidth: 160,
+        willChange: 'transform',
       }}
       data-cursor-hover
     >
@@ -66,7 +95,7 @@ function MagneticButton({ link }: { link: Link }) {
       </span>
     </a>
   )
-}
+})
 
 export default function Contact() {
   return (

@@ -1,117 +1,23 @@
-import { useRef, useEffect, useState, useMemo } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { BRIGHTNESS_CONFIG, CONNECTIONS, PROJECTS } from './constellationData'
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface Project {
-  name: string
-  desc: string
-  x: number
-  y: number
-  z: number
-  brightness: 'bright' | 'medium' | 'dim'
-  color: string
-}
-
-const PROJECTS: Project[] = [
-  { name: 'forayy', desc: 'urban missions app', x: -1.8, y: 0.8, z: 0, brightness: 'bright', color: '#00ff88' },
-  { name: 'openclaw agents', desc: 'AI agent orchestration', x: 1.2, y: 0.5, z: 0.5, brightness: 'bright', color: '#00ff88' },
-  { name: 'argent-x-multichain', desc: 'EVM + Starknet wallet', x: -0.2, y: -0.6, z: -0.3, brightness: 'medium', color: '#00cc6a' },
-  { name: 'mission-control', desc: 'multi-agent dashboard', x: 2.1, y: -0.8, z: 0.2, brightness: 'medium', color: '#00cc6a' },
-  { name: 'starknet-cli', desc: 'StarkNet developer tool', x: -2.3, y: -1.0, z: -0.5, brightness: 'dim', color: '#006633' },
-  { name: 'polyclaw', desc: 'polygon AI tool', x: 0.6, y: 1.4, z: -0.8, brightness: 'dim', color: '#006633' },
-  { name: 'sumoplay', desc: 'cat cam project', x: -1.0, y: -1.8, z: 0.3, brightness: 'dim', color: '#006633' },
-]
-
-const CONNECTIONS: [number, number][] = [
-  [0, 2], [1, 2], [1, 3], [2, 4], [3, 5], [0, 6],
-]
-
-const BRIGHTNESS_CONFIG = {
-  bright: { size: 0.12, opacity: 1.0, glowSize: 0.3 },
-  medium: { size: 0.07, opacity: 0.55, glowSize: 0.18 },
-  dim: { size: 0.045, opacity: 0.22, glowSize: 0.1 },
-}
-
-function StarField({ projects, hoveredIndex }: { projects: Project[]; hoveredIndex: number | null }) {
-  const groupRef = useRef<THREE.Group>(null)
-  const mouse = useRef({ x: 0, y: 0 })
-
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      mouse.current.x = (e.clientX / window.innerWidth - 0.5) * 0.5
-      mouse.current.y = -(e.clientY / window.innerHeight - 0.5) * 0.3
-    }
-    window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
-  }, [])
-
-  useFrame((state) => {
-    if (!groupRef.current) return
-    const t = state.clock.elapsedTime
-    groupRef.current.rotation.y += (mouse.current.x * 0.3 - groupRef.current.rotation.y) * 0.03
-    groupRef.current.rotation.x += (mouse.current.y * 0.15 - groupRef.current.rotation.x) * 0.03
-    groupRef.current.position.y = Math.sin(t * 0.2) * 0.05
-  })
-
-  // Connection lines geometry
-  const linesGeometry = useMemo(() => {
-    const points: THREE.Vector3[] = []
-    CONNECTIONS.forEach(([a, b]) => {
-      points.push(new THREE.Vector3(projects[a].x, projects[a].y, projects[a].z))
-      points.push(new THREE.Vector3(projects[b].x, projects[b].y, projects[b].z))
-    })
-    const geo = new THREE.BufferGeometry().setFromPoints(points)
-    return geo
-  }, [projects])
-
-  return (
-    <group ref={groupRef}>
-      {/* Connection lines */}
-      <lineSegments geometry={linesGeometry}>
-        <lineBasicMaterial color="#00ff88" transparent opacity={0.08} />
-      </lineSegments>
-
-      {/* Stars */}
-      {projects.map((p, i) => {
-        const cfg = BRIGHTNESS_CONFIG[p.brightness]
-        const isHovered = hoveredIndex === i
-
-        return (
-          <group key={p.name} position={[p.x, p.y, p.z]}>
-            {/* Glow halo */}
-            <mesh>
-              <sphereGeometry args={[isHovered ? cfg.glowSize * 2 : cfg.glowSize, 8, 8]} />
-              <meshBasicMaterial
-                color={p.color}
-                transparent
-                opacity={isHovered ? 0.15 : 0.05}
-              />
-            </mesh>
-            {/* Core star */}
-            <mesh>
-              <sphereGeometry args={[isHovered ? cfg.size * 1.8 : cfg.size, 8, 8]} />
-              <meshBasicMaterial
-                color={p.color}
-                transparent
-                opacity={isHovered ? 1 : cfg.opacity}
-              />
-            </mesh>
-          </group>
-        )
-      })}
-    </group>
-  )
-}
+const ConstellationCanvas = lazy(() => import('./ConstellationCanvas'))
 
 export default function Constellation() {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasWrapRef = useRef<HTMLDivElement>(null)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
+  const rafRef = useRef<number | null>(null)
+  const latestPointer = useRef({
+    clientX: 0,
+    clientY: 0,
+    rect: null as DOMRect | null,
+  })
 
   useEffect(() => {
     const el = canvasWrapRef.current
@@ -127,13 +33,14 @@ export default function Constellation() {
     )
   }, [])
 
-  // Simple raycasting via pointer position → nearest star approximation
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width
-    const py = (e.clientY - rect.top) / rect.height
+  const updateHover = useCallback(() => {
+    const { clientX, clientY, rect } = latestPointer.current
+    if (!rect) return
 
-    setMousePos({ x: e.clientX, y: e.clientY })
+    const px = (clientX - rect.left) / rect.width
+    const py = (clientY - rect.top) / rect.height
+
+    setMousePos({ x: clientX, y: clientY })
 
     // Map to roughly [-3, 3] range
     const wx = (px - 0.5) * 6
@@ -149,9 +56,31 @@ export default function Constellation() {
       }
     })
     setHoveredIndex(closestDist < 0.8 ? closest : null)
-  }
+    rafRef.current = null
+  }, [])
 
-  const hoveredProject = hoveredIndex !== null ? PROJECTS[hoveredIndex] : null
+  // Simple raycasting via pointer position → nearest star approximation
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    latestPointer.current = {
+      clientX: e.clientX,
+      clientY: e.clientY,
+      rect: e.currentTarget.getBoundingClientRect(),
+    }
+
+    if (rafRef.current === null) {
+      rafRef.current = requestAnimationFrame(updateHover)
+    }
+  }, [updateHover])
+
+  const handleMouseLeave = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
+    }
+    setHoveredIndex(null)
+  }, [])
+
+  const hoveredProject = useMemo(() => (hoveredIndex !== null ? PROJECTS[hoveredIndex] : null), [hoveredIndex])
 
   return (
     <section
@@ -192,7 +121,7 @@ export default function Constellation() {
       <div
         ref={canvasWrapRef}
         onMouseMove={handleMouseMove}
-        onMouseLeave={() => setHoveredIndex(null)}
+        onMouseLeave={handleMouseLeave}
         style={{
           position: 'relative',
           height: 420,
@@ -201,15 +130,12 @@ export default function Constellation() {
           borderRadius: 2,
           overflow: 'hidden',
           opacity: 0,
+          willChange: 'opacity, transform',
         }}
       >
-        <Canvas
-          camera={{ position: [0, 0, 5], fov: 60 }}
-          gl={{ antialias: true, alpha: true }}
-          style={{ background: 'transparent' }}
-        >
-          <StarField projects={PROJECTS} hoveredIndex={hoveredIndex} />
-        </Canvas>
+        <Suspense fallback={null}>
+          <ConstellationCanvas projects={PROJECTS} hoveredIndex={hoveredIndex} connections={CONNECTIONS} />
+        </Suspense>
 
         {/* Background star dust */}
         <div style={{
@@ -232,6 +158,8 @@ export default function Constellation() {
               pointerEvents: 'none',
               zIndex: 10,
               minWidth: 160,
+              willChange: 'transform',
+              transform: 'translateZ(0)',
             }}
           >
             <p className="font-mono" style={{ fontSize: 12, color: 'var(--accent)', marginBottom: 2 }}>

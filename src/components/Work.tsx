@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef } from 'react'
 
 interface WorkCard {
   company: string
@@ -36,27 +36,59 @@ const WORK: WorkCard[] = [
   },
 ]
 
-function TiltCard({ card }: { card: WorkCard }) {
+const TiltCard = memo(function TiltCard({ card }: { card: WorkCard }) {
   const cardRef = useRef<HTMLDivElement>(null)
-  const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)')
-  const [glowPos, setGlowPos] = useState({ x: 50, y: 50 })
+  const glowRef = useRef<HTMLDivElement>(null)
+  const rafRef = useRef<number | null>(null)
+  const latest = useRef({ x: 0, y: 0, rect: null as DOMRect | null })
 
-  const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
+  const update = useCallback(() => {
+    const rect = latest.current.rect
+    if (!rect || !cardRef.current || !glowRef.current) {
+      rafRef.current = null
+      return
+    }
+
+    const x = latest.current.x - rect.left
+    const y = latest.current.y - rect.top
     const cx = rect.width / 2
     const cy = rect.height / 2
-    const rotX = -(y - cy) / cy * 8
-    const rotY = (x - cx) / cx * 8
-    setTransform(`perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`)
-    setGlowPos({ x: (x / rect.width) * 100, y: (y / rect.height) * 100 })
-  }
+    const rotX = -((y - cy) / cy) * 8
+    const rotY = ((x - cx) / cx) * 8
 
-  const onMouseLeave = () => {
-    setTransform('perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)')
-    setGlowPos({ x: 50, y: 50 })
-  }
+    cardRef.current.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`
+    glowRef.current.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, ${card.accent}12 0%, transparent 60%)`
+    rafRef.current = null
+  }, [card.accent])
+
+  const onMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    latest.current = {
+      x: e.clientX,
+      y: e.clientY,
+      rect: e.currentTarget.getBoundingClientRect(),
+    }
+
+    if (rafRef.current === null) {
+      rafRef.current = requestAnimationFrame(update)
+    }
+  }, [update])
+
+  const onMouseLeave = useCallback(() => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current)
+      rafRef.current = null
+    }
+    if (cardRef.current) {
+      cardRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)'
+    }
+    if (glowRef.current) {
+      glowRef.current.style.background = `radial-gradient(circle at 50% 50%, ${card.accent}12 0%, transparent 60%)`
+    }
+  }, [card.accent])
+
+  useEffect(() => () => {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
+  }, [])
 
   return (
     <div
@@ -70,20 +102,23 @@ function TiltCard({ card }: { card: WorkCard }) {
         borderRadius: 2,
         padding: '40px 36px',
         transition: 'transform 0.1s ease, box-shadow 0.3s ease',
-        transform,
+        transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)',
         willChange: 'transform',
         cursor: 'default',
         overflow: 'hidden',
       }}
     >
       {/* Mouse follow glow */}
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        background: `radial-gradient(circle at ${glowPos.x}% ${glowPos.y}%, ${card.accent}12 0%, transparent 60%)`,
-        pointerEvents: 'none',
-        transition: 'background 0.1s',
-      }} />
+      <div
+        ref={glowRef}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: `radial-gradient(circle at 50% 50%, ${card.accent}12 0%, transparent 60%)`,
+          pointerEvents: 'none',
+          transition: 'background 0.1s',
+        }}
+      />
 
       {/* Top accent line */}
       <div style={{
@@ -130,7 +165,7 @@ function TiltCard({ card }: { card: WorkCard }) {
       </div>
     </div>
   )
-}
+})
 
 export default function Work() {
   return (

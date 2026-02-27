@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -25,7 +25,7 @@ const LINES: Line[] = [
   { type: 'output', content: 'London. Ship fast, break tastefully.' },
 ]
 
-function TerminalLine({ line, visible }: { line: Line; visible: boolean }) {
+const TerminalLine = memo(function TerminalLine({ line, visible }: { line: Line; visible: boolean }) {
   if (!visible) return null
 
   if (line.type === 'blank') return <div style={{ height: 8 }} />
@@ -53,13 +53,15 @@ function TerminalLine({ line, visible }: { line: Line; visible: boolean }) {
       </span>
     </div>
   )
-}
+})
 
 export default function Terminal() {
   const sectionRef = useRef<HTMLElement>(null)
   const [visibleCount, setVisibleCount] = useState(0)
   const [started, setStarted] = useState(false)
   const [showCursor, setShowCursor] = useState(true)
+  const lastCount = useRef(0)
+  const lastCursorState = useRef(true)
 
   useEffect(() => {
     const el = sectionRef.current
@@ -75,19 +77,45 @@ export default function Terminal() {
 
   useEffect(() => {
     if (!started) return
-    let i = 0
-    const interval = setInterval(() => {
-      i++
-      setVisibleCount(i)
-      if (i >= LINES.length) clearInterval(interval)
-    }, 320)
-    return () => clearInterval(interval)
+    const start = performance.now()
+    let frameId: number | null = null
+
+    const step = (now: number) => {
+      const elapsed = now - start
+      const nextCount = Math.min(LINES.length, Math.floor(elapsed / 320) + 1)
+      if (nextCount !== lastCount.current) {
+        lastCount.current = nextCount
+        setVisibleCount(nextCount)
+      }
+      if (nextCount < LINES.length) {
+        frameId = requestAnimationFrame(step)
+      }
+    }
+
+    frameId = requestAnimationFrame(step)
+    return () => {
+      if (frameId !== null) cancelAnimationFrame(frameId)
+    }
   }, [started])
 
   // Cursor blink
   useEffect(() => {
-    const interval = setInterval(() => setShowCursor(c => !c), 530)
-    return () => clearInterval(interval)
+    const start = performance.now()
+    let frameId: number | null = null
+
+    const tick = (now: number) => {
+      const show = Math.floor((now - start) / 530) % 2 === 0
+      if (show !== lastCursorState.current) {
+        lastCursorState.current = show
+        setShowCursor(show)
+      }
+      frameId = requestAnimationFrame(tick)
+    }
+
+    frameId = requestAnimationFrame(tick)
+    return () => {
+      if (frameId !== null) cancelAnimationFrame(frameId)
+    }
   }, [])
 
   return (

@@ -4,32 +4,34 @@ import { gsap } from 'gsap'
 export default function Cursor() {
   const cursorRef = useRef<HTMLDivElement>(null)
   const followerRef = useRef<HTMLDivElement>(null)
+  const rafRef = useRef<number | null>(null)
+  const latest = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
     const cursor = cursorRef.current
     const follower = followerRef.current
     if (!cursor || !follower) return
 
-    let mouseX = 0
-    let mouseY = 0
+    const cursorX = gsap.quickTo(cursor, 'x', { duration: 0.1, ease: 'power2.out' })
+    const cursorY = gsap.quickTo(cursor, 'y', { duration: 0.1, ease: 'power2.out' })
+    const followerX = gsap.quickTo(follower, 'x', { duration: 0.4, ease: 'power3.out' })
+    const followerY = gsap.quickTo(follower, 'y', { duration: 0.4, ease: 'power3.out' })
+
+    const update = () => {
+      cursorX(latest.current.x)
+      cursorY(latest.current.y)
+      followerX(latest.current.x)
+      followerY(latest.current.y)
+      rafRef.current = null
+    }
 
     const onMove = (e: MouseEvent) => {
-      mouseX = e.clientX
-      mouseY = e.clientY
+      latest.current.x = e.clientX
+      latest.current.y = e.clientY
 
-      gsap.to(cursor, {
-        x: mouseX,
-        y: mouseY,
-        duration: 0.1,
-        ease: 'power2.out',
-      })
-
-      gsap.to(follower, {
-        x: mouseX,
-        y: mouseY,
-        duration: 0.4,
-        ease: 'power3.out',
-      })
+      if (rafRef.current === null) {
+        rafRef.current = requestAnimationFrame(update)
+      }
     }
 
     const onEnterLink = () => {
@@ -42,9 +44,9 @@ export default function Cursor() {
       gsap.to(follower, { scale: 1, borderColor: 'rgba(0,255,136,0.4)', duration: 0.2 })
     }
 
-    document.addEventListener('mousemove', onMove)
+    document.addEventListener('mousemove', onMove, { passive: true })
 
-    const links = document.querySelectorAll('a, button, [data-cursor-hover]')
+    const links = Array.from(document.querySelectorAll('a, button, [data-cursor-hover]'))
     links.forEach((el) => {
       el.addEventListener('mouseenter', onEnterLink)
       el.addEventListener('mouseleave', onLeaveLink)
@@ -52,6 +54,11 @@ export default function Cursor() {
 
     return () => {
       document.removeEventListener('mousemove', onMove)
+      links.forEach((el) => {
+        el.removeEventListener('mouseenter', onEnterLink)
+        el.removeEventListener('mouseleave', onLeaveLink)
+      })
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
     }
   }, [])
 
@@ -70,8 +77,9 @@ export default function Cursor() {
           background: 'var(--accent)',
           pointerEvents: 'none',
           zIndex: 99999,
-          transform: 'translate(-50%, -50%)',
+          transform: 'translate3d(-50%, -50%, 0)',
           mixBlendMode: 'difference',
+          willChange: 'transform',
         }}
       />
       {/* Ring */}
@@ -87,7 +95,8 @@ export default function Cursor() {
           border: '1px solid rgba(0,255,136,0.4)',
           pointerEvents: 'none',
           zIndex: 99998,
-          transform: 'translate(-50%, -50%)',
+          transform: 'translate3d(-50%, -50%, 0)',
+          willChange: 'transform',
         }}
       />
     </>

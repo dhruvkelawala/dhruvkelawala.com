@@ -79,6 +79,16 @@ section {
   position: relative;
 }
 
+.reveal-section {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
+.gpu-layer {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
 .glow {
   text-shadow: 0 0 30px var(--accent-glow);
 }
