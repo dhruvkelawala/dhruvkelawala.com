@@ -33,17 +33,9 @@ const ConstellationCanvas = memo(function ConstellationCanvas({
   onStarLeave: () => void
 }) {
   return (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+    <div className="absolute inset-0 overflow-hidden">
       {/* SVG Connection Lines */}
-      <svg
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-        }}
-      >
+      <svg className="absolute inset-0 w-full h-full pointer-events-none">
         {connections.map(([a, b], i) => {
           const p1 = projects[a]
           const p2 = projects[b]
@@ -84,72 +76,45 @@ const ConstellationCanvas = memo(function ConstellationCanvas({
               onStarHover(i, rect.left + rect.width / 2, rect.top + rect.height / 2)
             }}
             onMouseLeave={onStarLeave}
-            style={{
-              position: 'absolute',
-              left: `${x}%`,
-              top: `${y}%`,
-              transform: 'translate(-50%, -50%)',
-              cursor: 'pointer',
-              zIndex: 5,
-            }}
+            className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer z-[5]"
+            style={{ left: `${x}%`, top: `${y}%` }}
           >
             {/* Hit area - larger than visible star for easier hovering */}
             <div
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
               style={{
-                position: 'absolute',
-                left: '50%',
-                top: '50%',
-                transform: 'translate(-50%, -50%)',
                 width: Math.max(40, glowSize),
                 height: Math.max(40, glowSize),
-                borderRadius: '50%',
               }}
             />
             {/* Glow halo */}
             <div
+              className={`
+                absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full 
+                transition-all duration-200 ease-out pointer-events-none
+                ${p.brightness === 'bright' ? 'animate-pulse-star' : ''}
+              `}
               style={{
-                position: 'absolute',
-                left: '50%',
-                top: '50%',
-                transform: 'translate(-50%, -50%)',
                 width: glowSize,
                 height: glowSize,
-                borderRadius: '50%',
                 background: `radial-gradient(circle, ${p.color}${isHovered ? '40' : '20'}, transparent 70%)`,
                 opacity: isHovered ? 1 : cfg.opacity,
-                transition: 'all 0.2s ease-out',
-                animation: p.brightness === 'bright' ? 'pulse 3s ease-in-out infinite' : 'none',
-                pointerEvents: 'none',
               }}
             />
             {/* Core star */}
             <div
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-200 ease-out pointer-events-none"
               style={{
-                position: 'absolute',
-                left: '50%',
-                top: '50%',
-                transform: 'translate(-50%, -50%)',
                 width: starSize,
                 height: starSize,
-                borderRadius: '50%',
                 background: p.color,
                 opacity: isHovered ? 1 : cfg.opacity,
                 boxShadow: p.brightness === 'bright' ? `0 0 ${isHovered ? 16 : 8}px ${p.color}` : 'none',
-                transition: 'all 0.2s ease-out',
-                pointerEvents: 'none',
               }}
             />
           </div>
         )
       })}
-
-      {/* CSS Animation */}
-      <style>{`
-        @keyframes pulse {
-          0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
-          50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
-        }
-      `}</style>
     </div>
   )
 })
