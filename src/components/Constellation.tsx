@@ -1,9 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from '../lib/gsap'
 import { BRIGHTNESS_CONFIG, CONNECTIONS, PROJECTS } from './constellationData'
-
-
-const ConstellationCanvas = lazy(() => import('./ConstellationCanvas'))
+import ConstellationCanvas from './ConstellationCanvas'
 
 export default function Constellation() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -11,12 +9,6 @@ export default function Constellation() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [renderCanvas, setRenderCanvas] = useState(false)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
-  const rafRef = useRef<number | null>(null)
-  const latestPointer = useRef({
-    clientX: 0,
-    clientY: 0,
-    rect: null as DOMRect | null,
-  })
 
   useEffect(() => {
     const target = sectionRef.current
@@ -50,50 +42,12 @@ export default function Constellation() {
     )
   }, [])
 
-  const updateHover = useCallback(() => {
-    const { clientX, clientY, rect } = latestPointer.current
-    if (!rect) return
-
-    const px = (clientX - rect.left) / rect.width
-    const py = (clientY - rect.top) / rect.height
-
-    setMousePos({ x: clientX, y: clientY })
-
-    // Map to roughly [-3, 3] range
-    const wx = (px - 0.5) * 6
-    const wy = -(py - 0.5) * 3
-
-    let closest = -1
-    let closestDist = Infinity
-    PROJECTS.forEach((p, i) => {
-      const d = Math.sqrt((p.x - wx) ** 2 + (p.y - wy) ** 2)
-      if (d < closestDist) {
-        closestDist = d
-        closest = i
-      }
-    })
-    setHoveredIndex(closestDist < 0.8 ? closest : null)
-    rafRef.current = null
+  const handleStarHover = useCallback((index: number, x: number, y: number) => {
+    setHoveredIndex(index)
+    setMousePos({ x, y })
   }, [])
 
-  // Simple raycasting via pointer position → nearest star approximation
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    latestPointer.current = {
-      clientX: e.clientX,
-      clientY: e.clientY,
-      rect: e.currentTarget.getBoundingClientRect(),
-    }
-
-    if (rafRef.current === null) {
-      rafRef.current = requestAnimationFrame(updateHover)
-    }
-  }, [updateHover])
-
-  const handleMouseLeave = useCallback(() => {
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current)
-      rafRef.current = null
-    }
+  const handleStarLeave = useCallback(() => {
     setHoveredIndex(null)
   }, [])
 
@@ -137,8 +91,6 @@ export default function Constellation() {
 
       <div
         ref={canvasWrapRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
         style={{
           position: 'relative',
           height: 420,
@@ -151,11 +103,15 @@ export default function Constellation() {
           transform: 'translateZ(0)',
         }}
       >
-        <Suspense fallback={null}>
-          {renderCanvas ? (
-            <ConstellationCanvas projects={PROJECTS} hoveredIndex={hoveredIndex} connections={CONNECTIONS} />
-          ) : null}
-        </Suspense>
+        {renderCanvas && (
+          <ConstellationCanvas 
+            projects={PROJECTS} 
+            hoveredIndex={hoveredIndex} 
+            connections={CONNECTIONS}
+            onStarHover={handleStarHover}
+            onStarLeave={handleStarLeave}
+          />
+        )}
 
         {/* Background star dust */}
         <div style={{
@@ -166,12 +122,15 @@ export default function Constellation() {
         }} />
 
         {/* Tooltip */}
-        {hoveredProject && (
+        {hoveredProject && canvasWrapRef.current && (
           <div
             style={{
               position: 'absolute',
-              left: Math.min(mousePos.x - (sectionRef.current?.getBoundingClientRect().left || 40) - 40, 600),
-              top: Math.max(20, mousePos.y - (sectionRef.current?.getBoundingClientRect().top || 0) - 60),
+              left: Math.max(10, Math.min(
+                mousePos.x - canvasWrapRef.current.getBoundingClientRect().left + 15,
+                canvasWrapRef.current.offsetWidth - 170
+              )),
+              top: Math.max(10, mousePos.y - canvasWrapRef.current.getBoundingClientRect().top - 60),
               background: 'var(--bg)',
               border: '1px solid var(--accent)',
               padding: '10px 16px',
