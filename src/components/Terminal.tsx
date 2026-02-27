@@ -12,17 +12,17 @@ interface Line {
 
 const LINES: Line[] = [
   { type: 'command', content: 'whoami' },
-  { type: 'output', content: 'frontend engineer who accidentally became a web3 person' },
+  { type: 'output', content: 'frontend engineer bridging gaps between users, agents & APIs' },
   { type: 'blank', content: '' },
   { type: 'command', content: 'cat ./career.json | jq ".role"' },
-  { type: 'output', content: '"Senior Frontend Engineer @ Argent"', highlight: 'Argent' },
+  { type: 'output', content: '"Senior Frontend Engineer @ Ready"', highlight: 'Ready' },
   { type: 'blank', content: '' },
-  { type: 'command', content: 'git log --author="dhruv" starknet.js | wc -l' },
-  { type: 'output', content: '// if you\'ve used starknet, you\'ve run my code' },
+  { type: 'command', content: 'ls -l ~/.openclaw/skills | grep gousto' },
+  { type: 'output', content: 'drwxr-xr-x 4 dhruv staff 128 Feb 27 15:00 gousto-agent-skill' },
   { type: 'blank', content: '' },
   { type: 'command', content: 'cat ./personal.txt' },
   { type: 'output', content: '9 tattoos. 1 very needy cat. mass espresso consumption.' },
-  { type: 'output', content: 'London. Soho office. Ship fast, break tastefully.' },
+  { type: 'output', content: 'London. Ship fast, break tastefully.' },
 ]
 
 function TerminalLine({ line, visible }: { line: Line; visible: boolean }) {

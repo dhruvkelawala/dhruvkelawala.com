@@ -11,20 +11,28 @@ interface WorkCard {
 
 const WORK: WorkCard[] = [
   {
-    company: 'Argent',
+    company: 'Ready (formerly Argent)',
     role: 'Senior Frontend Engineer',
-    description: 'Leading the multichain expansion — adding full EVM support to the most popular Starknet wallet. React, TypeScript, account abstraction architecture that handles millions in user funds.',
-    impact: 'If you\'ve self-custodied on Starknet, you\'ve touched my code.',
-    tags: ['starknet', 'EVM', 'account abstraction', 'react', 'typescript'],
+    description: 'Shipping agent-native products that feel invisible. Bridging the gap between users and agents, APIs, and shipped code.',
+    impact: 'Building tools that make complex AI interactions feel like magic.',
+    tags: ['ai-agents', 'openclaw', 'typescript', 'react'],
     accent: 'var(--accent)',
   },
   {
-    company: 'starknet.js',
-    role: 'Core Contributor',
-    description: 'Major contributor to the JavaScript SDK that most Starknet dApps depend on. Deep into the protocol — transaction encoding, contract calls, multicall optimisation.',
-    impact: 'If you\'ve used Starknet, you\'ve run my code.',
-    tags: ['open source', 'SDK', 'typescript', 'starknet', 'protocol'],
+    company: 'OpenClaw Ecosystem',
+    role: 'Skill Developer',
+    description: 'Writing skills for AI frameworks. Built the gousto-agent-skill for 9,000+ recipe searches and extending agent capabilities.',
+    impact: 'Teaching AI agents how to execute real-world tasks natively.',
+    tags: ['openclaw', 'ai-agents', 'shell', 'llms'],
     accent: 'var(--warm)',
+  },
+  {
+    company: 'Starknet Ecosystem',
+    role: 'Core Contributor',
+    description: 'Spent years making self-custody accessible to millions. Core contributor to Argent X and built web3-starknet-react used by thousands of developers.',
+    impact: 'If you\'ve used Starknet, you\'ve probably run my code.',
+    tags: ['starknet', 'react', 'typescript', 'web3'],
+    accent: '#00cc6a',
   },
 ]
 
@@ -138,7 +146,7 @@ export default function Work() {
         Building things<br />people trust
       </h2>
       <p style={{ fontSize: 16, color: 'var(--dim)', marginBottom: 56, maxWidth: 480, lineHeight: 1.7 }}>
-        Crypto wallets, blockchain SDKs, and the kind of frontend that has to be right because real money is on the line.
+        Agent-native products, AI framework skills, and the kind of frontend that just works because execution is everything.
       </p>
 
       <div style={{ display: 'grid', gap: 16 }}>
