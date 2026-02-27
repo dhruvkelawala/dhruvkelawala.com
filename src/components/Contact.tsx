@@ -1,4 +1,6 @@
 import {memo, useCallback, useEffect, useRef, useState} from "react";
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import SectionHeader from './ui/SectionHeader'
 
 interface Link {
   label: string;
@@ -110,23 +112,19 @@ const MagneticButton = memo(function MagneticButton({link}: {link: Link}) {
 });
 
 export default function Contact() {
+  const sectionRef = useScrollReveal<HTMLElement>({ start: 'top 70%' })
+
   return (
     <section
       id="contact"
+      ref={sectionRef}
       className="reveal-section py-[100px] px-10 max-w-[900px] mx-auto"
     >
-      <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
-        // ping
-      </p>
-      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-4 leading-none">
-        Let's talk about
-        <br />
-        interesting problems
-      </h2>
-      <p className="text-base text-dim mb-14 max-w-[480px] leading-[1.7]">
-        Open to conversations at the intersection of crypto, AI, and things that
-        shouldn't work but do.
-      </p>
+      <SectionHeader
+        label="ping"
+        title="Let's talk about\ninteresting problems"
+        description="Open to conversations at the intersection of crypto, AI, and things that shouldn't work but do."
+      />
 
       <div className="flex gap-3 flex-wrap mb-10">
         {LINKS.map(link => (

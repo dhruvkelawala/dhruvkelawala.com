@@ -1,4 +1,7 @@
 import { memo, useCallback, useEffect, useRef } from 'react'
+import { useScrollReveal } from '../hooks/useScrollReveal'
+import SectionHeader from './ui/SectionHeader'
+import Tag from './ui/Tag'
 
 interface WorkCard {
   company: string
@@ -98,14 +101,12 @@ const TiltCard = memo(function TiltCard({ card }: { card: WorkCard }) {
       className="relative bg-surface border border-border rounded-sm px-9 py-10 transition-[transform,box-shadow] duration-100 will-change-transform cursor-default overflow-hidden"
       style={{ transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)' }}
     >
-      {/* Mouse follow glow */}
       <div
         ref={glowRef}
         className="absolute inset-0 pointer-events-none transition-[background] duration-100"
         style={{ background: `radial-gradient(circle at 50% 50%, ${card.accent}12 0%, transparent 60%)` }}
       />
 
-      {/* Top accent line */}
       <div 
         className="absolute top-0 left-0 right-0 h-px"
         style={{ background: `linear-gradient(to right, ${card.accent}, transparent)` }}
@@ -118,7 +119,7 @@ const TiltCard = memo(function TiltCard({ card }: { card: WorkCard }) {
         <span 
           className="font-mono text-[11px] tracking-[2px] uppercase pt-1"
           style={{ color: card.accent }}
-003e
+        >
           {card.role}
         </span>
       </div>
@@ -136,16 +137,7 @@ const TiltCard = memo(function TiltCard({ card }: { card: WorkCard }) {
 
       <div className="flex gap-2 flex-wrap">
         {card.tags.map((tag) => (
-          <span
-            key={tag}
-            className="font-mono text-[10px] px-2.5 py-1 tracking-[1px] uppercase"
-            style={{
-              border: `1px solid ${card.accent}33`,
-              color: card.accent,
-            }}
-          >
-            {tag}
-          </span>
+          <Tag key={tag} accent={card.accent}>{tag}</Tag>
         ))}
       </div>
     </div>
@@ -153,20 +145,19 @@ const TiltCard = memo(function TiltCard({ card }: { card: WorkCard }) {
 })
 
 export default function Work() {
+  const sectionRef = useScrollReveal<HTMLElement>({ start: 'top 70%' })
+
   return (
     <section
       id="work"
+      ref={sectionRef}
       className="reveal-section py-[100px] px-10 max-w-[900px] mx-auto"
     >
-      <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
-        // work
-      </p>
-      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-4 leading-none">
-        Building things<br />people trust
-      </h2>
-      <p className="text-base text-dim mb-14 max-w-[480px] leading-[1.7]">
-        Agent-native products, AI framework skills, and the kind of frontend that just works because execution is everything.
-      </p>
+      <SectionHeader
+        label="work"
+        title="Building things\npeople trust"
+        description="Agent-native products, AI framework skills, and the kind of frontend that just works because execution is everything."
+      />
 
       <div className="grid gap-4">
         {WORK.map((card) => (
