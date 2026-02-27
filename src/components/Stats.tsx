@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ScrollTrigger } from '../lib/gsap'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 interface Stat {
   value: number | null
@@ -49,16 +49,27 @@ function Counter({ stat, animate }: { stat: Stat; animate: boolean }) {
 }
 
 export default function Stats() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useScrollReveal<HTMLElement>({ start: 'top 70%' })
   const [animate, setAnimate] = useState(false)
+  const inViewRef = useRef(false)
 
   useEffect(() => {
-    ScrollTrigger.create({
-      trigger: sectionRef.current,
-      start: 'top 70%',
-      once: true,
-      onEnter: () => setAnimate(true),
-    })
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !inViewRef.current) {
+          inViewRef.current = true
+          setAnimate(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.3 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => observer.disconnect()
   }, [])
 
   return (

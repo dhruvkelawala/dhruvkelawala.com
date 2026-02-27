@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { gsap } from '../lib/gsap'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 import { BRIGHTNESS_CONFIG, CONNECTIONS, PROJECTS } from './constellationData'
 import ConstellationCanvas from './ConstellationCanvas'
 
 export default function Constellation() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useScrollReveal<HTMLElement>({ start: 'top 70%' })
   const canvasWrapRef = useRef<HTMLDivElement>(null)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [renderCanvas, setRenderCanvas] = useState(false)
@@ -26,20 +26,6 @@ export default function Constellation() {
 
     observer.observe(target)
     return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const el = canvasWrapRef.current
-    if (!el) return
-
-    gsap.fromTo(el,
-      { opacity: 0 },
-      {
-        opacity: 1,
-        duration: 1,
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 70%', once: true },
-      }
-    )
   }, [])
 
   const handleStarHover = useCallback((index: number, x: number, y: number) => {
@@ -92,7 +78,7 @@ export default function Constellation() {
 
       <div
         ref={canvasWrapRef}
-        className="relative h-[420px] bg-surface border border-border rounded-sm overflow-hidden opacity-0 will-change-[opacity,transform] translate-z-0"
+        className="relative h-[420px] bg-surface border border-border rounded-sm overflow-hidden opacity-0 animate-fade-in"
       >
         {renderCanvas && (
           <ConstellationCanvas 
@@ -115,7 +101,7 @@ export default function Constellation() {
         {/* Tooltip */}
         {hoveredProject && canvasWrapRef.current && (
           <div
-            className="absolute bg-bg border border-accent px-4 py-2.5 pointer-events-none z-10 min-w-[160px] will-change-transform translate-z-0"
+            className="absolute bg-bg border border-accent px-4 py-2.5 pointer-events-none z-10 min-w-[160px] will-change-transform"
             style={{
               left: Math.max(10, Math.min(
                 mousePos.x - canvasWrapRef.current.getBoundingClientRect().left + 15,

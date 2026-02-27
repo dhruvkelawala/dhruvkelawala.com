@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react'
-import { ScrollTrigger } from '../lib/gsap'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 interface Line {
   type: 'command' | 'output' | 'blank'
@@ -53,23 +53,31 @@ const TerminalLine = memo(function TerminalLine({ line, visible }: { line: Line;
 })
 
 export default function Terminal() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useScrollReveal<HTMLElement>({ start: 'top 70%' })
   const [visibleCount, setVisibleCount] = useState(0)
   const [started, setStarted] = useState(false)
   const [showCursor, setShowCursor] = useState(true)
   const lastCount = useRef(0)
   const lastCursorState = useRef(true)
+  const inViewRef = useRef(false)
 
   useEffect(() => {
-    const el = sectionRef.current
-    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !inViewRef.current) {
+          inViewRef.current = true
+          setStarted(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.3 }
+    )
 
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 70%',
-      once: true,
-      onEnter: () => setStarted(true),
-    })
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
