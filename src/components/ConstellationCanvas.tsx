@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { memo, useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { BRIGHTNESS_CONFIG } from './constellationData'
@@ -87,15 +87,19 @@ function StarField({ projects, hoveredIndex, connections }: { projects: Project[
   )
 }
 
-export default function ConstellationCanvas({ projects, hoveredIndex, connections }: { projects: Project[]; hoveredIndex: number | null; connections: [number, number][] }) {
+const ConstellationCanvas = memo(function ConstellationCanvas({ projects, hoveredIndex, connections }: { projects: Project[]; hoveredIndex: number | null; connections: [number, number][] }) {
+  const dpr: [number, number] = typeof window !== 'undefined' && window.innerWidth < 768 ? [1, 1.25] : [1, 1.5]
+
   return (
     <Canvas
       camera={{ position: [0, 0, 5], fov: 60 }}
       gl={{ antialias: true, alpha: true }}
       style={{ background: 'transparent' }}
-      dpr={[1, 1.5]}
+      dpr={dpr}
     >
       <StarField projects={projects} hoveredIndex={hoveredIndex} connections={connections} />
     </Canvas>
   )
-}
+})
+
+export default ConstellationCanvas

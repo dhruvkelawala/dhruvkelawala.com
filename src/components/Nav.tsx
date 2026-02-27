@@ -21,9 +21,21 @@ export default function Nav() {
       { opacity: 1, y: 0, duration: 0.8, delay: 0.5, ease: 'power3.out' }
     )
 
-    const onScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    let rafId: number | null = null
+    const onScroll = () => {
+      if (rafId !== null) return
+      rafId = requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 60)
+        rafId = null
+      })
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   return (
@@ -43,6 +55,8 @@ export default function Nav() {
         background: scrolled ? 'rgba(10,10,10,0.9)' : 'transparent',
         borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        willChange: 'transform, opacity',
+        transform: 'translateZ(0)',
       }}
     >
       <a

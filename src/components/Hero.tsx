@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 
 const HeroCanvas = lazy(() => import('./HeroCanvas'))
@@ -7,6 +7,18 @@ export default function Hero() {
   const headingRef = useRef<HTMLDivElement>(null)
   const subRef = useRef<HTMLDivElement>(null)
   const ctaRef = useRef<HTMLDivElement>(null)
+
+  const [showCanvas, setShowCanvas] = useState(false)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(() => setShowCanvas(true), { timeout: 1200 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const rafId = requestAnimationFrame(() => setShowCanvas(true))
+    return () => cancelAnimationFrame(rafId)
+  }, [])
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 0.3 })
@@ -41,7 +53,7 @@ export default function Hero() {
       {/* 3D Canvas */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
         <Suspense fallback={null}>
-          <HeroCanvas />
+          {showCanvas ? <HeroCanvas /> : null}
         </Suspense>
       </div>
 

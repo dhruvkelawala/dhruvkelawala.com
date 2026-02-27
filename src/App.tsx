@@ -8,10 +8,7 @@ import Stats from './components/Stats'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
+import { gsap } from './lib/gsap'
 
 function App() {
   useEffect(() => {

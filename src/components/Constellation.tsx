@@ -1,9 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { gsap } from '../lib/gsap'
 import { BRIGHTNESS_CONFIG, CONNECTIONS, PROJECTS } from './constellationData'
 
-gsap.registerPlugin(ScrollTrigger)
 
 const ConstellationCanvas = lazy(() => import('./ConstellationCanvas'))
 
@@ -11,6 +9,7 @@ export default function Constellation() {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasWrapRef = useRef<HTMLDivElement>(null)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [renderCanvas, setRenderCanvas] = useState(false)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const rafRef = useRef<number | null>(null)
   const latestPointer = useRef({
@@ -18,6 +17,24 @@ export default function Constellation() {
     clientY: 0,
     rect: null as DOMRect | null,
   })
+
+  useEffect(() => {
+    const target = sectionRef.current
+    if (!target) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRenderCanvas(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '200px' }
+    )
+
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const el = canvasWrapRef.current
@@ -131,10 +148,13 @@ export default function Constellation() {
           overflow: 'hidden',
           opacity: 0,
           willChange: 'opacity, transform',
+          transform: 'translateZ(0)',
         }}
       >
         <Suspense fallback={null}>
-          <ConstellationCanvas projects={PROJECTS} hoveredIndex={hoveredIndex} connections={CONNECTIONS} />
+          {renderCanvas ? (
+            <ConstellationCanvas projects={PROJECTS} hoveredIndex={hoveredIndex} connections={CONNECTIONS} />
+          ) : null}
         </Suspense>
 
         {/* Background star dust */}

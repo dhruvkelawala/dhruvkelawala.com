@@ -122,12 +122,14 @@ function SmallRing() {
 }
 
 export default function HeroCanvas() {
+  const dpr: [number, number] = typeof window !== 'undefined' && window.innerWidth < 768 ? [1, 1.25] : [1, 1.5]
+
   return (
     <Canvas
       camera={{ position: [0, 0, 6], fov: 75 }}
       style={{ background: 'transparent' }}
       gl={{ antialias: true, alpha: true }}
-      dpr={[1, 1.5]}
+      dpr={dpr}
     >
       <Particles count={1800} />
       <GeometricRing />
