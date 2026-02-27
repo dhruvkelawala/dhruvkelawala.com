@@ -25,25 +25,25 @@ const LINES: Line[] = [
 const TerminalLine = memo(function TerminalLine({ line, visible }: { line: Line; visible: boolean }) {
   if (!visible) return null
 
-  if (line.type === 'blank') return <div style={{ height: 8 }} />
+  if (line.type === 'blank') return <div className="h-2" />
 
   if (line.type === 'command') {
     return (
-      <div className="font-mono" style={{ display: 'flex', gap: 8, marginBottom: 4 }}>
-        <span style={{ color: 'var(--accent)', userSelect: 'none' }}>❯</span>
-        <span style={{ color: 'var(--text)' }}>{line.content}</span>
+      <div className="font-mono flex gap-2 mb-1">
+        <span className="text-accent select-none">❯</span>
+        <span className="text-text">{line.content}</span>
       </div>
     )
   }
 
   return (
-    <div className="font-mono" style={{ paddingLeft: 20, marginBottom: 4 }}>
-      <span style={{ color: 'var(--dim)', fontSize: 13 }}>
+    <div className="font-mono pl-5 mb-1">
+      <span className="text-dim text-[13px]">
         {line.content.split(line.highlight || '|||').map((part, i, arr) =>
           i < arr.length - 1 ? (
             <span key={i}>
               {part}
-              <span style={{ color: 'var(--warm)' }}>{line.highlight}</span>
+              <span className="text-warm">{line.highlight}</span>
             </span>
           ) : part
         )}
@@ -119,72 +119,50 @@ export default function Terminal() {
     <section
       id="about"
       ref={sectionRef}
-      className="reveal-section"
-      style={{ padding: '100px 40px', maxWidth: 900, margin: '0 auto' }}
+      className="reveal-section py-[100px] px-10 max-w-[900px] mx-auto"
     >
-      <p className="font-mono" style={{ color: 'var(--accent)', fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', marginBottom: 16 }}>
+      <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
         // about
       </p>
-      <h2 className="font-display" style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 800, letterSpacing: -2, marginBottom: 48, lineHeight: 1 }}>
+      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-12 leading-none">
         The file no recruiter<br />ever asked for
       </h2>
 
       <div
-        className="scanlines"
-        style={{
-          position: 'relative',
-          background: 'var(--surface)',
-          border: '1px solid var(--border)',
-          borderRadius: 4,
-          overflow: 'hidden',
-          fontFamily: 'JetBrains Mono, monospace',
-          fontSize: 14,
-        }}
+        className="scanlines relative bg-surface border border-border rounded overflow-hidden font-mono text-sm"
       >
         {/* Title bar */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          padding: '12px 16px',
-          borderBottom: '1px solid var(--border)',
-          background: 'rgba(255,255,255,0.02)',
-        }}>
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-border bg-white/[0.02]">
           {['#ff5f57', '#ffbd2e', '#28c840'].map((c, i) => (
-            <div key={i} style={{ width: 12, height: 12, borderRadius: '50%', background: c }} />
+            <div key={i} className="w-3 h-3 rounded-full" style={{ background: c }} />
           ))}
-          <span className="font-mono" style={{ marginLeft: 8, fontSize: 11, color: 'var(--dim)' }}>
+          <span className="font-mono ml-2 text-[11px] text-dim">
             dhruv@kelawala — zsh
           </span>
         </div>
 
         {/* Body */}
-        <div style={{ padding: '24px 20px', minHeight: 280 }}>
+        <div className="px-5 py-6 min-h-[280px]">
           {LINES.map((line, i) => (
             <TerminalLine key={i} line={line} visible={i < visibleCount} />
           ))}
           {/* Cursor */}
-          <div className="font-mono" style={{ display: 'flex', gap: 8, marginTop: 4 }}>
-            <span style={{ color: 'var(--accent)' }}>❯</span>
+          <div className="font-mono flex gap-2 mt-1">
+            <span className="text-accent">❯</span>
             <span
-              style={{
-                display: 'inline-block',
-                width: 8,
-                height: 16,
-                background: showCursor ? 'var(--accent)' : 'transparent',
-                verticalAlign: 'middle',
-              }}
+              className="inline-block w-2 h-4 align-middle"
+              style={{ background: showCursor ? 'var(--color-accent)' : 'transparent' }}
             />
           </div>
         </div>
 
         {/* CRT glow */}
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(ellipse at 50% 0%, rgba(0,255,136,0.03) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }} />
+        <div 
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse at 50% 0%, rgba(0,255,136,0.03) 0%, transparent 70%)',
+          }}
+        />
       </div>
     </section>
   )

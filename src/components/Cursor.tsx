@@ -36,7 +36,7 @@ export default function Cursor() {
 
     const onEnterLink = () => {
       gsap.to(cursor, { scale: 2.5, duration: 0.2 })
-      gsap.to(follower, { scale: 1.8, borderColor: 'var(--accent)', duration: 0.2 })
+      gsap.to(follower, { scale: 1.8, borderColor: 'var(--color-accent)', duration: 0.2 })
     }
 
     const onLeaveLink = () => {
@@ -67,37 +67,14 @@ export default function Cursor() {
       {/* Dot */}
       <div
         ref={cursorRef}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: 6,
-          height: 6,
-          borderRadius: '50%',
-          background: 'var(--accent)',
-          pointerEvents: 'none',
-          zIndex: 99999,
-          transform: 'translate3d(-50%, -50%, 0)',
-          mixBlendMode: 'difference',
-          willChange: 'transform',
-        }}
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-accent pointer-events-none z-[99999] will-change-transform mix-blend-difference"
+        style={{ transform: 'translate3d(-50%, -50%, 0)' }}
       />
       {/* Ring */}
       <div
         ref={followerRef}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: 32,
-          height: 32,
-          borderRadius: '50%',
-          border: '1px solid rgba(0,255,136,0.4)',
-          pointerEvents: 'none',
-          zIndex: 99998,
-          transform: 'translate3d(-50%, -50%, 0)',
-          willChange: 'transform',
-        }}
+        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-accent/40 pointer-events-none z-[99998] will-change-transform"
+        style={{ transform: 'translate3d(-50%, -50%, 0)' }}
       />
     </>
   )

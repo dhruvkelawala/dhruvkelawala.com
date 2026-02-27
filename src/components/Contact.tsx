@@ -88,52 +88,21 @@ const MagneticButton = memo(function MagneticButton({link}: {link: Link}) {
       onMouseMove={onMouseMove}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={onMouseLeave}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 4,
-        padding: "24px 28px",
-        border: "1px solid",
-        borderColor: hovered ? "var(--accent)" : "var(--border)",
-        textDecoration: "none",
-        transform: "translate3d(0, 0, 0)",
-        transition: "transform 0.15s ease, border-color 0.2s, background 0.2s",
-        background: hovered ? "var(--accent-dim)" : "var(--surface)",
-        flex: 1,
-        minWidth: 160,
-        willChange: "transform"
-      }}
+      className={`
+        flex flex-col gap-1 px-7 py-6 border no-underline flex-1 min-w-[160px] will-change-transform
+        transition-[transform,border-color,background] duration-150
+        ${hovered ? 'border-accent bg-accent-dim' : 'border-border bg-surface'}
+      `}
+      style={{ transform: "translate3d(0, 0, 0)" }}
       data-cursor-hover
     >
-      <span
-        className="font-mono"
-        style={{
-          fontSize: 10,
-          color: "var(--accent)",
-          letterSpacing: 2,
-          textTransform: "uppercase"
-        }}
-      >
+      <span className="font-mono text-[10px] text-accent tracking-[2px] uppercase">
         {link.label}
       </span>
-      <span
-        className="font-display"
-        style={{
-          fontSize: 18,
-          fontWeight: 700,
-          color: "var(--text)",
-          letterSpacing: -0.5
-        }}
-      >
+      <span className="font-display text-lg font-bold text-text tracking-[-0.5px]">
         /{link.handle}
       </span>
-      <span
-        style={{
-          fontSize: 11,
-          color: "var(--dim)",
-          fontFamily: "JetBrains Mono, monospace"
-        }}
-      >
+      <span className="text-[11px] text-dim font-mono">
         {link.desc}
       </span>
     </a>
@@ -144,81 +113,39 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="reveal-section"
-      style={{padding: "100px 40px", maxWidth: 900, margin: "0 auto"}}
+      className="reveal-section py-[100px] px-10 max-w-[900px] mx-auto"
     >
-      <p
-        className="font-mono"
-        style={{
-          color: "var(--accent)",
-          fontSize: 11,
-          letterSpacing: 4,
-          textTransform: "uppercase",
-          marginBottom: 16
-        }}
-      >
+      <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
         // ping
       </p>
-      <h2
-        className="font-display"
-        style={{
-          fontSize: "clamp(32px, 5vw, 56px)",
-          fontWeight: 800,
-          letterSpacing: -2,
-          marginBottom: 16,
-          lineHeight: 1
-        }}
-      >
+      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-4 leading-none">
         Let's talk about
         <br />
         interesting problems
       </h2>
-      <p
-        style={{
-          fontSize: 16,
-          color: "var(--dim)",
-          marginBottom: 56,
-          maxWidth: 480,
-          lineHeight: 1.7
-        }}
-      >
+      <p className="text-base text-dim mb-14 max-w-[480px] leading-[1.7]">
         Open to conversations at the intersection of crypto, AI, and things that
         shouldn't work but do.
       </p>
 
-      <div
-        style={{display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 40}}
-      >
+      <div className="flex gap-3 flex-wrap mb-10">
         {LINKS.map(link => (
           <MagneticButton key={link.label} link={link} />
         ))}
       </div>
 
-      <div style={{display: "flex", alignItems: "center", gap: 16}}>
-        <div style={{flex: 1, height: 1, background: "var(--border)"}} />
-        <span
-          className="font-mono"
-          style={{fontSize: 11, color: "var(--dim)", letterSpacing: 2}}
-        >
+      <div className="flex items-center gap-4">
+        <div className="flex-1 h-px bg-border" />
+        <span className="font-mono text-[11px] text-dim tracking-[2px]">
           or just email
         </span>
-        <div style={{flex: 1, height: 1, background: "var(--border)"}} />
+        <div className="flex-1 h-px bg-border" />
       </div>
 
-      <div style={{marginTop: 16, textAlign: "center"}}>
+      <div className="mt-4 text-center">
         <a
           href="mailto:dhruv@kelawala.com"
-          className="font-display"
-          style={{
-            fontSize: "clamp(18px, 3vw, 32px)",
-            fontWeight: 700,
-            color: "var(--text)",
-            textDecoration: "none",
-            letterSpacing: -1,
-            transition: "color 0.2s"
-          }}
-          onMouseEnter={e => (e.currentTarget.style.color = "var(--accent)")}
-          onMouseLeave={e => (e.currentTarget.style.color = "var(--text)")}
+          className="font-display text-[clamp(18px,3vw,32px)] font-bold text-text no-underline tracking-[-1px] transition-colors duration-200 hover:text-accent"
           data-cursor-hover
         >
           dhruv@kelawala.com

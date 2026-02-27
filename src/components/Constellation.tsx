@@ -57,32 +57,33 @@ export default function Constellation() {
     <section
       id="projects"
       ref={sectionRef}
-      className="reveal-section"
-      style={{ padding: '100px 40px', maxWidth: 900, margin: '0 auto' }}
+      className="reveal-section py-[100px] px-10 max-w-[900px] mx-auto"
     >
-      <p className="font-mono" style={{ color: 'var(--accent)', fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', marginBottom: 16 }}>
+      <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
         // side quests
       </p>
-      <h2 className="font-display" style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 800, letterSpacing: -2, marginBottom: 16, lineHeight: 1 }}>
+      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-4 leading-none">
         Things I build<br />at 2am
       </h2>
-      <p style={{ fontSize: 15, color: 'var(--dim)', marginBottom: 40, maxWidth: 440, lineHeight: 1.7 }}>
+      <p className="text-[15px] text-dim mb-10 max-w-[440px] leading-[1.7]">
         Some ship. Some don't. Bright = alive. Dim = learned something.
       </p>
 
       {/* Legend */}
-      <div style={{ display: 'flex', gap: 24, marginBottom: 24 }}>
+      <div className="flex gap-6 mb-6">
         {(['bright', 'medium', 'dim'] as const).map((b) => (
-          <div key={b} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <div style={{
-              width: b === 'bright' ? 10 : b === 'medium' ? 7 : 5,
-              height: b === 'bright' ? 10 : b === 'medium' ? 7 : 5,
-              borderRadius: '50%',
-              background: BRIGHTNESS_CONFIG[b].opacity > 0.5 ? 'var(--accent)' : '#006633',
-              opacity: BRIGHTNESS_CONFIG[b].opacity,
-              boxShadow: b === 'bright' ? '0 0 8px var(--accent)' : 'none',
-            }} />
-            <span className="font-mono" style={{ fontSize: 10, color: 'var(--dim)', textTransform: 'uppercase', letterSpacing: 1 }}>
+          <div key={b} className="flex items-center gap-2">
+            <div 
+              className="rounded-full"
+              style={{
+                width: b === 'bright' ? 10 : b === 'medium' ? 7 : 5,
+                height: b === 'bright' ? 10 : b === 'medium' ? 7 : 5,
+                background: BRIGHTNESS_CONFIG[b].opacity > 0.5 ? 'var(--color-accent)' : '#006633',
+                opacity: BRIGHTNESS_CONFIG[b].opacity,
+                boxShadow: b === 'bright' ? '0 0 8px var(--color-accent)' : 'none',
+              }} 
+            />
+            <span className="font-mono text-[10px] text-dim uppercase tracking-[1px]">
               {b === 'bright' ? 'active' : b === 'medium' ? 'wip' : 'parked'}
             </span>
           </div>
@@ -91,17 +92,7 @@ export default function Constellation() {
 
       <div
         ref={canvasWrapRef}
-        style={{
-          position: 'relative',
-          height: 420,
-          background: 'var(--surface)',
-          border: '1px solid var(--border)',
-          borderRadius: 2,
-          overflow: 'hidden',
-          opacity: 0,
-          willChange: 'opacity, transform',
-          transform: 'translateZ(0)',
-        }}
+        className="relative h-[420px] bg-surface border border-border rounded-sm overflow-hidden opacity-0 will-change-[opacity,transform] translate-z-0"
       >
         {renderCanvas && (
           <ConstellationCanvas 
@@ -114,51 +105,36 @@ export default function Constellation() {
         )}
 
         {/* Background star dust */}
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(ellipse at 30% 40%, rgba(0,255,136,0.03) 0%, transparent 60%)',
-          pointerEvents: 'none',
-        }} />
+        <div 
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse at 30% 40%, rgba(0,255,136,0.03) 0%, transparent 60%)',
+          }} 
+        />
 
         {/* Tooltip */}
         {hoveredProject && canvasWrapRef.current && (
           <div
+            className="absolute bg-bg border border-accent px-4 py-2.5 pointer-events-none z-10 min-w-[160px] will-change-transform translate-z-0"
             style={{
-              position: 'absolute',
               left: Math.max(10, Math.min(
                 mousePos.x - canvasWrapRef.current.getBoundingClientRect().left + 15,
                 canvasWrapRef.current.offsetWidth - 170
               )),
               top: Math.max(10, mousePos.y - canvasWrapRef.current.getBoundingClientRect().top - 60),
-              background: 'var(--bg)',
-              border: '1px solid var(--accent)',
-              padding: '10px 16px',
-              pointerEvents: 'none',
-              zIndex: 10,
-              minWidth: 160,
-              willChange: 'transform',
-              transform: 'translateZ(0)',
             }}
           >
-            <p className="font-mono" style={{ fontSize: 12, color: 'var(--accent)', marginBottom: 2 }}>
+            <p className="font-mono text-xs text-accent mb-0.5">
               {hoveredProject.name}
             </p>
-            <p style={{ fontSize: 11, color: 'var(--dim)', fontFamily: 'JetBrains Mono, monospace' }}>
+            <p className="text-[11px] text-dim font-mono">
               {hoveredProject.desc}
             </p>
           </div>
         )}
 
         {/* Corner label */}
-        <p className="font-mono" style={{
-          position: 'absolute',
-          bottom: 16,
-          right: 16,
-          fontSize: 10,
-          color: 'var(--dim-2)',
-          letterSpacing: 1,
-        }}>
+        <p className="font-mono absolute bottom-4 right-4 text-[10px] text-dim-2 tracking-[1px]">
           hover to explore
         </p>
       </div>

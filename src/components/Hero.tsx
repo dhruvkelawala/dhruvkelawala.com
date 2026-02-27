@@ -46,17 +46,10 @@ export default function Hero() {
   return (
     <section
       id="top"
-      style={{
-        position: "relative",
-        height: "100vh",
-        minHeight: 700,
-        display: "flex",
-        alignItems: "center",
-        overflow: "hidden"
-      }}
+      className="relative h-screen min-h-[700px] flex items-center overflow-hidden"
     >
       {/* 3D Canvas */}
-      <div style={{position: "absolute", inset: 0, zIndex: 0}}>
+      <div className="absolute inset-0 z-0">
         <Suspense fallback={null}>
           {showCanvas ? <HeroCanvas /> : null}
         </Suspense>
@@ -64,173 +57,65 @@ export default function Hero() {
 
       {/* Gradient vignette */}
       <div
+        className="absolute inset-0 z-[1] pointer-events-none"
         style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "radial-gradient(ellipse at center, transparent 40%, var(--bg) 80%)",
-          zIndex: 1,
-          pointerEvents: "none"
+          background: "radial-gradient(ellipse at center, transparent 40%, var(--color-bg) 80%)",
         }}
       />
 
       {/* Bottom fade */}
       <div
+        className="absolute bottom-0 left-0 right-0 h-[200px] z-[1] pointer-events-none"
         style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: 200,
-          background: "linear-gradient(to bottom, transparent, var(--bg))",
-          zIndex: 1,
-          pointerEvents: "none"
+          background: "linear-gradient(to bottom, transparent, var(--color-bg))",
         }}
       />
 
       {/* Content */}
-      <div
-        style={{
-          position: "relative",
-          zIndex: 2,
-          padding: "0 40px",
-          maxWidth: 900,
-          margin: "0 auto",
-          width: "100%"
-        }}
-      >
-        <p
-          className="font-mono"
-          style={{
-            color: "var(--accent)",
-            fontSize: 12,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-            marginBottom: 24
-          }}
-        >
+      <div className="relative z-[2] px-10 max-w-[900px] mx-auto w-full">
+        <p className="font-mono text-accent text-xs tracking-[4px] uppercase mb-6">
           dhruvkelawala.com
         </p>
 
         <div
           ref={headingRef}
-          style={{
-            opacity: 0,
-            willChange: "transform, opacity",
-            transform: "translateZ(0)"
-          }}
+          className="opacity-0 will-change-[transform,opacity] translate-z-0"
         >
-          <h1
-            className="font-display"
-            style={{
-              fontSize: "clamp(64px, 10vw, 120px)",
-              fontWeight: 800,
-              lineHeight: 0.9,
-              letterSpacing: -4,
-              marginBottom: 32
-            }}
-          >
+          <h1 className="font-display text-[clamp(64px,10vw,120px)] font-extrabold leading-[0.9] tracking-[-4px] mb-8">
             Dhruv
             <br />
-            Kela<span style={{color: "var(--accent)"}}>wala</span>
+            Kela<span className="text-accent">wala</span>
           </h1>
         </div>
 
         <div
           ref={subRef}
-          style={{
-            opacity: 0,
-            maxWidth: 520,
-            willChange: "transform, opacity",
-            transform: "translateZ(0)"
-          }}
+          className="opacity-0 max-w-[520px] will-change-[transform,opacity] translate-z-0"
         >
-          <p
-            style={{
-              fontSize: 18,
-              lineHeight: 1.7,
-              color: "var(--dim)",
-              fontWeight: 400
-            }}
-          >
+          <p className="text-lg leading-[1.7] text-dim font-normal">
             Building agent-native products that feel invisible.{" "}
           </p>
 
-          {/** DO NOT REMOVE THIS COMMENT */}
-          {/* <p style={{color: "var(--text)", fontWeight: 500}}>
-            Sleep? What is that?
-          </p> */}
-
-          <p
-            style={{
-              fontSize: 14,
-              color: "var(--dim)",
-              marginTop: 8,
-              fontWeight: 300
-            }}
-          >
+          <p className="text-sm text-dim mt-2 font-light">
             Senior Frontend Engineer · Ready · London
           </p>
         </div>
 
         <div
           ref={ctaRef}
-          style={{
-            opacity: 0,
-            marginTop: 40,
-            display: "flex",
-            gap: 16,
-            flexWrap: "wrap",
-            willChange: "transform, opacity",
-            transform: "translateZ(0)"
-          }}
+          className="opacity-0 mt-10 flex gap-4 flex-wrap will-change-[transform,opacity] translate-z-0"
         >
           <a
             href="#work"
             data-cursor-hover
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              padding: "12px 28px",
-              background: "var(--accent)",
-              color: "var(--bg)",
-              textDecoration: "none",
-              fontSize: 13,
-              fontWeight: 700,
-              letterSpacing: 1,
-              textTransform: "uppercase",
-              fontFamily: "JetBrains Mono, monospace"
-            }}
+            className="inline-flex items-center gap-2 px-7 py-3 bg-accent text-bg no-underline text-[13px] font-bold tracking-[1px] uppercase font-mono"
           >
             See the work →
           </a>
           <a
             href="#contact"
             data-cursor-hover
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              padding: "12px 28px",
-              border: "1px solid var(--border)",
-              color: "var(--text)",
-              textDecoration: "none",
-              fontSize: 13,
-              fontWeight: 600,
-              letterSpacing: 1,
-              textTransform: "uppercase",
-              fontFamily: "JetBrains Mono, monospace",
-              transition: "border-color 0.2s, color 0.2s"
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.borderColor = "var(--accent)";
-              e.currentTarget.style.color = "var(--accent)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.borderColor = "var(--border)";
-              e.currentTarget.style.color = "var(--text)";
-            }}
+            className="inline-flex items-center gap-2 px-7 py-3 border border-border text-text no-underline text-[13px] font-semibold tracking-[1px] uppercase font-mono transition-colors duration-200 hover:border-accent hover:text-accent"
           >
             Ping me
           </a>
@@ -238,33 +123,13 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: 40,
-          left: 40,
-          zIndex: 2,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          gap: 8
-        }}
-      >
+      <div className="absolute bottom-10 left-10 z-[2] flex flex-col items-start gap-2">
         <div
+          className="w-px h-[60px] animate-scroll-pulse"
           style={{
-            width: 1,
-            height: 60,
-            background:
-              "linear-gradient(to bottom, var(--accent), transparent)",
-            animation: "scroll-pulse 2s ease-in-out infinite"
+            background: "linear-gradient(to bottom, var(--color-accent), transparent)",
           }}
         />
-        <style>{`
-          @keyframes scroll-pulse {
-            0%, 100% { opacity: 0.3; transform: scaleY(1); }
-            50% { opacity: 1; transform: scaleY(0.7); }
-          }
-        `}</style>
       </div>
     </section>
   );

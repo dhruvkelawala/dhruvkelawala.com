@@ -11,10 +11,10 @@ interface Stat {
 }
 
 const STATS: Stat[] = [
-  { value: 9, suffix: '', label: 'tattoos', subLabel: 'and counting', accent: 'var(--accent)' },
-  { value: 1, suffix: '', label: 'very needy cat', subLabel: 'Sumo, British Shorthair', accent: 'var(--warm)' },
-  { value: null, suffix: '', prefix: '∞', label: 'espressos consumed', subLabel: 'since 2018', accent: 'var(--accent)' },
-  { value: 0, suffix: '', label: 'breakfasts eaten', subLabel: 'coffee counts though', accent: 'var(--warm)' },
+  { value: 9, suffix: '', label: 'tattoos', subLabel: 'and counting', accent: 'var(--color-accent)' },
+  { value: 1, suffix: '', label: 'very needy cat', subLabel: 'Sumo, British Shorthair', accent: 'var(--color-warm)' },
+  { value: null, suffix: '', prefix: '∞', label: 'espressos consumed', subLabel: 'since 2018', accent: 'var(--color-accent)' },
+  { value: 0, suffix: '', label: 'breakfasts eaten', subLabel: 'coffee counts though', accent: 'var(--color-warm)' },
 ]
 
 function Counter({ stat, animate }: { stat: Stat; animate: boolean }) {
@@ -32,7 +32,6 @@ function Counter({ stat, animate }: { stat: Stat; animate: boolean }) {
     const step = (now: number) => {
       const elapsed = (now - start) / 1000
       const progress = Math.min(elapsed / duration, 1)
-      // Ease out quart
       const eased = 1 - Math.pow(1 - progress, 4)
       const current = Math.round(eased * target)
       setDisplay(current)
@@ -66,52 +65,37 @@ export default function Stats() {
     <section
       id="stats"
       ref={sectionRef}
-      className="reveal-section"
-      style={{ padding: '100px 40px', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
+      className="reveal-section py-[100px] px-10 border-y border-border"
     >
-      <div style={{ maxWidth: 900, margin: '0 auto' }}>
-        <p className="font-mono" style={{ color: 'var(--accent)', fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', marginBottom: 16 }}>
+      <div className="max-w-[900px] mx-auto">
+        <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
           // stats
         </p>
-        <h2 className="font-display" style={{ fontSize: 'clamp(32px, 5vw, 56px)', fontWeight: 800, letterSpacing: -2, marginBottom: 56, lineHeight: 1 }}>
+        <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-14 leading-none">
           Numbers that<br />don't lie
         </h2>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-          gap: 1,
-          background: 'var(--border)',
-        }}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-px bg-border">
           {STATS.map((stat, i) => (
             <div
               key={i}
-              style={{
-                background: 'var(--bg)',
-                padding: '36px 28px',
-                position: 'relative',
-                overflow: 'hidden',
-              }}
+              className="bg-bg px-7 py-9 relative overflow-hidden"
             >
               {/* Subtle top accent */}
-              <div style={{
-                position: 'absolute',
-                top: 0, left: 0, right: 0,
-                height: 2,
-                background: `linear-gradient(to right, ${stat.accent}, transparent)`,
-                opacity: 0.4,
-              }} />
+              <div 
+                className="absolute top-0 left-0 right-0 h-0.5 opacity-40"
+                style={{
+                  background: `linear-gradient(to right, ${stat.accent}, transparent)`,
+                }}
+              />
 
-              <div
-                className="font-display"
-                style={{ fontSize: 'clamp(48px, 6vw, 72px)', fontWeight: 800, lineHeight: 1, marginBottom: 8 }}
-              >
+              <div className="font-display text-[clamp(48px,6vw,72px)] font-extrabold leading-none mb-2">
                 <Counter stat={stat} animate={animate} />
               </div>
-              <p className="font-mono" style={{ fontSize: 12, color: 'var(--text)', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 4 }}>
+              <p className="font-mono text-xs text-text tracking-[1px] uppercase mb-1">
                 {stat.label}
               </p>
-              <p style={{ fontSize: 11, color: 'var(--dim)', fontFamily: 'JetBrains Mono, monospace' }}>
+              <p className="text-[11px] text-dim font-mono">
                 {stat.subLabel}
               </p>
             </div>

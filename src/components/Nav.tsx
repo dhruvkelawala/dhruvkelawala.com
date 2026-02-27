@@ -41,47 +41,29 @@ export default function Nav() {
   return (
     <nav
       ref={navRef}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 1000,
-        padding: '20px 40px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        transition: 'background 0.3s, border-bottom 0.3s',
-        background: scrolled ? 'rgba(10,10,10,0.9)' : 'transparent',
-        borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        willChange: 'transform, opacity',
-        transform: 'translateZ(0)',
-      }}
+      className={`
+        fixed top-0 left-0 right-0 z-[1000] 
+        py-5 px-10 flex justify-between items-center
+        will-change-[transform,opacity] translate-z-0
+        transition-[background,border-bottom,backdrop-filter] duration-300
+        ${scrolled 
+          ? 'bg-bg/90 border-b border-border backdrop-blur-[20px]' 
+          : 'bg-transparent border-b border-transparent'
+        }
+      `}
     >
       <a
         href="#top"
-        className="font-mono"
-        style={{ color: 'var(--accent)', fontSize: 13, letterSpacing: 2, textDecoration: 'none', fontWeight: 500 }}
+        className="font-mono text-accent text-[13px] tracking-[2px] no-underline font-medium"
       >
         DK
       </a>
-      <div style={{ display: 'flex', gap: 32 }}>
+      <div className="flex gap-8">
         {links.map((l) => (
           <a
             key={l.label}
             href={l.href}
-            className="font-mono"
-            style={{
-              color: 'var(--dim)',
-              fontSize: 12,
-              textDecoration: 'none',
-              letterSpacing: 1.5,
-              textTransform: 'uppercase',
-              transition: 'color 0.2s',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent)')}
-            onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--dim)')}
+            className="font-mono text-dim text-xs no-underline tracking-[1.5px] uppercase transition-colors duration-200 hover:text-accent"
           >
             {l.label}
           </a>
