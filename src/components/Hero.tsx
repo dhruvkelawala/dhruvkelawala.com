@@ -216,7 +216,7 @@ export default function Hero() {
         <div ref={subRef} style={{ opacity: 0, maxWidth: 520 }}>
           <p style={{ fontSize: 18, lineHeight: 1.7, color: 'var(--dim)', fontWeight: 400 }}>
             Building agent-native products that feel invisible.{' '}
-            <span style={{ color: 'var(--text)', fontWeight: 500 }}>Sleeps fine.</span>
+            <span style={{ color: 'var(--text)', fontWeight: 500 }}>Sleep? What is that?</span>
           </p>
           <p style={{ fontSize: 14, color: 'var(--dim)', marginTop: 8, fontWeight: 300 }}>
             Senior Frontend Engineer · Ready · London
