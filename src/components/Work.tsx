@@ -151,7 +151,7 @@ export default function Work() {
     <section
       id="work"
       ref={sectionRef}
-      className="reveal-section py-[100px] px-10 max-w-[900px] mx-auto"
+      className="reveal-section py-16 px-10 max-w-[900px] mx-auto"
     >
       <SectionHeader
         label="work"
@@ -159,7 +159,7 @@ export default function Work() {
         description="Agent-native products, AI framework skills, and the kind of frontend that just works because execution is everything."
       />
 
-      <div className="grid gap-4 mt-8">
+      <div className="grid gap-4 mt-6">
         {WORK.map((card) => (
           <TiltCard key={card.company} card={card} />
         ))}

@@ -12,10 +12,11 @@ export default function Cursor() {
     const follower = followerRef.current
     if (!cursor || !follower) return
 
-    const cursorX = gsap.quickTo(cursor, 'x', { duration: 0.1, ease: 'power2.out' })
-    const cursorY = gsap.quickTo(cursor, 'y', { duration: 0.1, ease: 'power2.out' })
-    const followerX = gsap.quickTo(follower, 'x', { duration: 0.4, ease: 'power3.out' })
-    const followerY = gsap.quickTo(follower, 'y', { duration: 0.4, ease: 'power3.out' })
+    // Smoother, faster following
+    const cursorX = gsap.quickTo(cursor, 'x', { duration: 0.08, ease: 'power2.out' })
+    const cursorY = gsap.quickTo(cursor, 'y', { duration: 0.08, ease: 'power2.out' })
+    const followerX = gsap.quickTo(follower, 'x', { duration: 0.25, ease: 'power3.out' })
+    const followerY = gsap.quickTo(follower, 'y', { duration: 0.25, ease: 'power3.out' })
 
     const update = () => {
       cursorX(latest.current.x)
@@ -64,13 +65,11 @@ export default function Cursor() {
 
   return (
     <>
-      {/* Dot */}
       <div
         ref={cursorRef}
         className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-accent pointer-events-none z-[99999] will-change-transform mix-blend-difference"
         style={{ transform: 'translate3d(-50%, -50%, 0)' }}
       />
-      {/* Ring */}
       <div
         ref={followerRef}
         className="fixed top-0 left-0 w-8 h-8 rounded-full border border-accent/40 pointer-events-none z-[99998] will-change-transform"
