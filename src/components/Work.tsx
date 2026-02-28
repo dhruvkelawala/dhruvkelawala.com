@@ -155,11 +155,11 @@ export default function Work() {
     >
       <SectionHeader
         label="work"
-        title="Building things\npeople trust"
+        title={`Building things${'\n'}people trust`}
         description="Agent-native products, AI framework skills, and the kind of frontend that just works because execution is everything."
       />
 
-      <div className="grid gap-4">
+      <div className="grid gap-4 mt-8">
         {WORK.map((card) => (
           <TiltCard key={card.company} card={card} />
         ))}

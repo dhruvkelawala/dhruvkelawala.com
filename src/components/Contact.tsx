@@ -122,7 +122,7 @@ export default function Contact() {
     >
       <SectionHeader
         label="ping"
-        title="Let's talk about\ninteresting problems"
+        title={`Let's talk about${'\n'}interesting problems`}
         description="Open to conversations at the intersection of crypto, AI, and things that shouldn't work but do."
       />
 
