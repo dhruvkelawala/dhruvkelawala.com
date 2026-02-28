@@ -76,7 +76,7 @@ export default function Stats() {
     <section
       id="stats"
       ref={sectionRef}
-      className="reveal-section py-20 px-10 border-y border-border"
+      className="reveal-section py-24 px-10 border-y border-border"
     >
       <div className="max-w-[900px] mx-auto">
         <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">

@@ -151,7 +151,7 @@ export default function Work() {
     <section
       id="work"
       ref={sectionRef}
-      className="reveal-section py-16 px-10 max-w-[900px] mx-auto"
+      className="reveal-section py-24 px-10 max-w-[900px] mx-auto"
     >
       <SectionHeader
         label="work"

@@ -118,7 +118,7 @@ export default function Contact() {
     <section
       id="contact"
       ref={sectionRef}
-      className="reveal-section py-20 px-10 max-w-[900px] mx-auto"
+      className="reveal-section py-24 px-10 max-w-[900px] mx-auto"
     >
       <SectionHeader
         label="ping"

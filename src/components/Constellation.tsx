@@ -43,7 +43,7 @@ export default function Constellation() {
     <section
       id="projects"
       ref={sectionRef}
-      className="reveal-section py-20 px-10 max-w-[900px] mx-auto"
+      className="reveal-section py-24 px-10 max-w-[900px] mx-auto"
     >
       <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
         // side quests
