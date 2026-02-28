@@ -72,7 +72,7 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-[2] px-10 max-w-[900px] mx-auto w-full">
+      <div className="relative z-[2] px-6 sm:px-10 max-w-[900px] mx-auto w-full">
         <p className="font-mono text-accent text-xs tracking-[4px] uppercase mb-6">
           dhruvkelawala.com
         </p>
@@ -81,7 +81,7 @@ export default function Hero() {
           ref={headingRef}
           className="opacity-0 will-change-[transform,opacity] translate-z-0"
         >
-          <h1 className="font-display text-[clamp(64px,10vw,120px)] font-extrabold leading-tight tracking-[-4px] mb-8">
+          <h1 className="font-display text-[clamp(48px,12vw,120px)] sm:text-[clamp(64px,10vw,120px)] font-extrabold leading-[0.9] tracking-[-0.03em] sm:tracking-[-4px] mb-8">
             <span className="block">Dhruv</span>
             <span className="block">Kela<span className="text-accent">wala</span></span>
           </h1>
@@ -122,7 +122,7 @@ export default function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-10 z-[2] flex flex-col items-start gap-2">
+      <div className="absolute bottom-10 left-6 sm:left-10 z-[2] flex flex-col items-start gap-2">
         <div
           className="w-px h-[60px] animate-scroll-pulse"
           style={{
