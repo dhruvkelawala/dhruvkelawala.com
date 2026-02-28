@@ -81,10 +81,9 @@ export default function Hero() {
           ref={headingRef}
           className="opacity-0 will-change-[transform,opacity] translate-z-0"
         >
-          <h1 className="font-display text-[clamp(64px,10vw,120px)] font-extrabold leading-[0.9] tracking-[-4px] mb-8">
-            Dhruv
-            <br />
-            Kela<span className="text-accent">wala</span>
+          <h1 className="font-display text-[clamp(64px,10vw,120px)] font-extrabold leading-tight tracking-[-4px] mb-8">
+            <span className="block">Dhruv</span>
+            <span className="block">Kela<span className="text-accent">wala</span></span>
           </h1>
         </div>
 

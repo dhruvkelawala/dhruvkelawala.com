@@ -19,29 +19,75 @@
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    cursor: none !important;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Animation keyframes */
+  @keyframes pulse {
+    0%, 100% { 
+      transform: translate(-50%, -50%) scale(1); 
+      opacity: 0.8; 
+    }
+    50% { 
+      transform: translate(-50%, -50%) scale(1.3); 
+      opacity: 1; 
+    }
+  }
+
+  .animate-pulse-star {
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.7); }
+  }
+
+  .animate-scroll-pulse {
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s ease-out forwards;
+  }
 }
 
-body {
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-display);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-* {
-  cursor: none !important;
-}
-
+/* Scrollbar styles (outside layer for browser compatibility) */
 ::-webkit-scrollbar {
   width: 4px;
 }
@@ -51,51 +97,4 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-border);
   border-radius: 2px;
-}
-
-::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
-}
-
-.font-display {
-  font-family: var(--font-display);
-}
-
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-/* Animation keyframes */
-@keyframes pulse {
-  0%, 100% { 
-    transform: translate(-50%, -50%) scale(1); 
-    opacity: 0.8; 
-  }
-  50% { 
-    transform: translate(-50%, -50%) scale(1.3); 
-    opacity: 1; 
-  }
-}
-
-.animate-pulse-star {
-  animation: pulse 3s ease-in-out infinite;
-}
-
-@keyframes scroll-pulse {
-  0%, 100% { opacity: 0.3; transform: scaleY(1); }
-  50% { opacity: 1; transform: scaleY(0.7); }
-}
-
-.animate-scroll-pulse {
-  animation: scroll-pulse 2s ease-in-out infinite;
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.animate-fade-in {
-  animation: fade-in 1s ease-out forwards;
 }

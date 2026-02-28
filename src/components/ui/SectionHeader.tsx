@@ -13,11 +13,10 @@ export default function SectionHeader({ label, title, description }: SectionHead
       <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
         // {label}
       </p>
-      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-4 leading-none">
+      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-4 leading-tight">
         {titleLines.map((line, i) => (
-          <span key={i}>
+          <span key={i} className="block">
             {line}
-            {i < titleLines.length - 1 && <br />}
           </span>
         ))}
       </h2>

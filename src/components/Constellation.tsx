@@ -48,8 +48,9 @@ export default function Constellation() {
       <p className="font-mono text-accent text-[11px] tracking-[4px] uppercase mb-4">
         // side quests
       </p>
-      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-4 leading-none">
-        Things I build<br />at 2am
+      <h2 className="font-display text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-2px] mb-4 leading-tight">
+        <span className="block">Things I build</span>
+        <span className="block">at 2am</span>
       </h2>
       <p className="text-[15px] text-dim mb-10 max-w-[440px] leading-[1.7]">
         Some ship. Some don't. Bright = alive. Dim = learned something.

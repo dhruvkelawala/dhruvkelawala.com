@@ -98,7 +98,7 @@ const TiltCard = memo(function TiltCard({ card }: { card: WorkCard }) {
       ref={cardRef}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
-      className="relative bg-surface border border-border rounded-sm px-9 py-10 mb-4 last:mb-0 transition-[transform,box-shadow] duration-100 will-change-transform cursor-default overflow-hidden"
+      className="relative bg-surface border border-border rounded-sm px-9 py-10 transition-[transform,box-shadow] duration-100 will-change-transform cursor-default overflow-hidden"
       style={{ transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)' }}
     >
       <div
@@ -159,7 +159,7 @@ export default function Work() {
         description="Agent-native products, AI framework skills, and the kind of frontend that just works because execution is everything."
       />
 
-      <div className="mt-8">
+      <div className="grid gap-4 mt-8">
         {WORK.map((card) => (
           <TiltCard key={card.company} card={card} />
         ))}
