@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-14T13:30:00Z",
+  "title": "Design System: dhruvkelawala.com",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#101214", "tonalRamp": ["#0a0b0c", "#101214", "#16181a", "#2a2f33", "#5a6167", "#9aa3a0", "#c3c9c6", "#e6e8e7"] },
+      "signal-amber": { "role": "primary", "displayName": "Signal Amber", "canonical": "#e8a33d", "tonalRamp": ["#4d360f", "#7a5617", "#a8751f", "#d1922c", "#e8a33d", "#eeb661", "#f4ca8d", "#fadfba"] },
+      "diff-added": { "role": "secondary", "displayName": "Diff Added", "canonical": "#7ee2a8", "tonalRamp": ["#17352a", "#21523d", "#2c7050", "#41996c", "#7ee2a8", "#a8eac1", "#c8f2d9", "#e5f9ee"] },
+      "diff-removed": { "role": "secondary", "displayName": "Diff Removed", "canonical": "#ff9d9d", "tonalRamp": ["#3d1717", "#5a2222", "#783030", "#a04949", "#ff9d9d", "#ffb5b5", "#ffcccc", "#ffe5e5"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Masthead name only, once per page." },
+      "headline": { "displayName": "Headline", "purpose": "Release titles." },
+      "body": { "displayName": "Body", "purpose": "Release prose at 66ch measure." },
+      "label": { "displayName": "Label / Data", "purpose": "Versions, dates, diffs, emails, rail. Machine-emitted text only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "diff-apply", "value": "450ms cubic-bezier(0.16, 1, 0.3, 1), 90ms line stagger, once on viewport entry", "purpose": "The single authored moment: a release's diff applies itself. Disabled under prefers-reduced-motion." },
+      { "name": "link-recolor", "value": "transition-colors 150ms", "purpose": "Links shift text+decoration to Signal Amber on hover. Color-only; no transform." }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1024px", "note": "Two-column rail+main above; stacked rail-as-header below." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "The only interactive primitive: hairline underline at rest, amber on hover/focus.",
+      "html": "<a class=\"ds-link\" href=\"#\">visaroy.app</a>",
+      "css": ".ds-link { color: #e6e8e7; text-decoration: underline; text-decoration-color: #2a2f33; text-underline-offset: 3px; transition: color 150ms; font-family: 'JetBrains Mono', monospace; font-size: 13px; } .ds-link:hover { color: #e8a33d; text-decoration-color: #e8a33d; } .ds-link:focus-visible { outline: 2px solid #e8a33d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Release Entry",
+      "kind": "custom",
+      "description": "A dated release: version line, title, prose, diff block.",
+      "html": "<article class=\"ds-release\"><p class=\"ds-ver\">v2.2.0 <span>· 2026</span></p><h3 class=\"ds-title\">Agent infrastructure</h3><p class=\"ds-prose\">The plumbing AI products run on.</p></article>",
+      "css": ".ds-release { border-top: 1px solid #2a2f33; padding: 28px 0; } .ds-ver { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: #e8a33d; font-variant-numeric: tabular-nums; } .ds-ver span { color: #9aa3a0; font-weight: 400; } .ds-title { margin: 6px 0 12px; font-family: Archivo, system-ui, sans-serif; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: #e6e8e7; } .ds-prose { margin: 0; max-width: 66ch; font-family: Spectral, Georgia, serif; font-size: 17px; line-height: 1.7; color: #c3c9c6; }"
+    },
+    {
+      "name": "Diff Line",
+      "kind": "custom",
+      "description": "Evidence line; green for added, red for removed. Tabular mono.",
+      "html": "<div class=\"ds-diff\"><span class=\"ds-add\">+ grounding validator: evals 90/90 zero-fabrication vs 4/20 control</span><span class=\"ds-del\">− langgraph (replaced by vercel ai sdk)</span></div>",
+      "css": ".ds-diff { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9; font-variant-numeric: tabular-nums; white-space: pre-wrap; } .ds-add { color: #7ee2a8; display: block; } .ds-del { color: #ff9d9d; display: block; }"
+    },
+    {
+      "name": "Rail",
+      "kind": "nav",
+      "description": "Sticky monospace identity/contact column; becomes a header block below 1024px.",
+      "html": "<aside class=\"ds-rail\"><p class=\"ds-name\">Dhruv Kelawala</p>product engineer<br/>London, UK</aside>",
+      "css": ".ds-rail { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 2; color: #9aa3a0; font-variant-numeric: tabular-nums; } .ds-name { margin: 0; color: #e6e8e7; font-weight: 500; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Release Notes",
+    "overview": "The site is a career rendered as its own version history: version numbers, dated releases, and diff lines carry the evidence; serif prose explains it. The interface recedes; the artifact leads. Two textures do all the work: serif prose (the human explaining the work) and monospace data (the machine's record of it). There is no imagery, no canvas, no ornament — density of verifiable fact is the decoration. Confirmed anti-reference: the dark portfolio default of 3D hero, cards, glow, custom cursor, and scroll-reveal opacity gates.",
+    "keyCharacteristics": [
+      "Flat ink ground; hairline rules are the only depth",
+      "One signal color (amber), spent only on meaning",
+      "Serif prose at reading measure; mono for anything the machine would say",
+      "One authored motion: diffs applying themselves",
+      "Updates are data edits — one release entry in src/content/site.ts"
+    ],
+    "rules": [
+      { "name": "The Signal Budget Rule", "body": "Amber appears only where it marks meaning: a version, a prompt, an emphasis, a focus, a selection. If amber decorates, it was spent wrong.", "section": "colors" },
+      { "name": "The Evidence Rule", "body": "Diff green and red exist only inside diff lines. They encode +/− semantics; they are never status colors, chart colors, or accents.", "section": "colors" },
+      { "name": "The Measure Rule", "body": "Serif prose wraps at 65–75ch (66ch observed). Mono data may run shorter; nothing runs longer.", "section": "typography" },
+      { "name": "The Mono-Is-Evidence Rule", "body": "JetBrains Mono is used only for text a machine would produce: versions, dates, diffs, addresses, prompts. Prose is never mono; data is never serif.", "section": "typography" },
+      { "name": "The Flat Ink Rule", "body": "Surfaces are flat ink. Never introduce shadow, glow, or glass; hierarchy comes from rules, spacing, and the gray ramp.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do add new work as a release entry in src/content/site.ts — version, date, title, one prose paragraph, 2–3 diff lines, links.",
+      "Do keep every claim verifiable: a link, or a number from the audited source.",
+      "Do theme browser surfaces from the palette when introducing any new element.",
+      "Do run npm run detect before shipping; it is wired into npm run build."
+    ],
+    "donts": [
+      "Don't add imagery, canvas, 3D, custom cursors, or hide the native cursor.",
+      "Don't animate anything beyond the diff-apply moment; hover transitions are color-only.",
+      "Don't use amber as fill, gradient, or body text.",
+      "Don't use em-dashes in rendered copy; middots and en-dashes are the system's separators.",
+      "Don't link private repositories; closed-source public products link the deployed product only."
+    ]
+  }
+}
