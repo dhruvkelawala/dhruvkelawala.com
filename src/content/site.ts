@@ -1,95 +1,124 @@
-// Single source of content. Facts come only from ../career-ops/PROJECTS.md
-// (August 2026 source audit). Honesty rules live there too: Forayy is
-// "API live, mobile in testing"; loopwatch is a personal alpha; private
-// repos (fluper-mario, forayy) get no links; Visaroy links to the live app.
+export const email = 'dhruvrk2000@gmail.com'
+export const introduction = 'I build tools to catch the mistakes my agents keep making.'
+export const github = 'https://github.com/dhruvkelawala'
+export const socials = [
+  ['GitHub', github],
+  ['LinkedIn', 'https://www.linkedin.com/in/dhruvrk2000/'],
+  ['X', 'https://x.com/dhruv_kelawala'],
+]
 
-export interface DiffLine {
-  kind: 'add' | 'del'
-  text: string
+export interface Project {
+  name: string
+  description: string
+  link?: string
 }
 
-export interface Release {
-  ver: string
-  date: string
+export interface Bed {
+  id: string
   title: string
-  body: string
-  diffs: DiffLine[]
-  links?: { label: string; href: string }[]
+  intro: string
+  projects: Project[]
 }
 
-export const rail = {
-  name: 'Dhruv Kelawala',
-  role: 'product engineer',
-  focus: 'AI agents & LLM infra',
-  location: 'London, UK',
-  email: 'dhruvrk2000@gmail.com',
-  links: [
-    { label: 'github', href: 'https://github.com/dhruvkelawala' },
-    { label: 'x.com', href: 'https://x.com/dhruv_kelawala' },
-    { label: 'linkedin', href: 'https://www.linkedin.com/in/dhruvrk2000/' },
-    { label: 'visaroy.app', href: 'https://visaroy.app' },
-  ],
-  current: 'current: v2.2.0',
-}
-
-export const thesis =
-  'I build reliable systems around **unreliable LLMs**. Orchestrators, eval harnesses, and the safety plumbing that makes LLM output trustworthy enough to ship.'
-
-export const releases: Release[] = [
+// Public links only. See README for the evidence behind private projects.
+export const beds: Bed[] = [
   {
-    ver: 'v2.2.0',
-    date: '2026',
-    title: 'Agent infrastructure',
-    body: 'The plumbing AI products run on. Three production systems, built and shipped in one year.',
-    diffs: [
-      { kind: 'add', text: '+ task-dispatch: 9-state FSM orchestrator, DAG deps, multi-agent QA' },
-      { kind: 'add', text: '+ sumocode: retained terminal renderer, persistent agent memory' },
-      { kind: 'add', text: '+ loopwatch: observability layer for AI coding agents (alpha)' },
-    ],
-    links: [
-      { label: 'task-dispatch', href: 'https://github.com/dhruvkelawala/task-dispatch' },
-      { label: 'sumocode', href: 'https://github.com/dhruvkelawala/sumocode' },
-      { label: 'loopwatch', href: 'https://github.com/dhruvkelawala/loopwatch' },
-    ],
-  },
-  {
-    ver: 'v2.1.0',
-    date: '2026',
-    title: 'Forayy: generation with taste enforced',
-    body: 'Consumer AI app: location-aware adventure missions, every one generated live, no static fallback. Standard missions use one structured call; the premium path fans out to three ideators, a five-criterion critic, and a safety hard floor. API live; the mobile client is still in testing.',
-    diffs: [
-      { kind: 'add', text: '+ premium path: 3 ideators, 5-criterion critic, safety hard floor' },
-      { kind: 'add', text: '+ blind eval: gemini 3.5 flash lite over 3.1 (6\u20133, one tie)' },
-      { kind: 'add', text: '+ 161 human-rated missions in the evaluation corpus' },
+    id: 'tools',
+    title: 'Garden tools',
+    intro: 'I kept giving coding agents the same feedback. So I started building tools that can give it for me.',
+    projects: [
+      {
+        name: 'Agent skills',
+        description: 'The instructions I use across Claude Code, Codex and Pi. I use council to get three independent reviews of a plan and arena to try different implementations in parallel.',
+        link: github + '/skills',
+      },
+      {
+        name: 'Lakitu',
+        description: 'An internal pull request reviewer at Ready. A second pass checks the findings before a team decides which ones should block a merge.',
+      },
+      {
+        name: 'trunkr',
+        description: 'A reviewer for teams that push straight to main. I’m replaying old pull requests to tune which findings are worth interrupting someone for. In development.',
+      },
+      {
+        name: 'promote',
+        description: 'A skill that turns repeated review comments into lasting fixes. A change to the code comes first, then a lint rule, a CI check or written guidance.',
+        link: github + '/skills/blob/main/skills/promote/SKILL.md',
+      },
+      {
+        name: 'grill-deck',
+        description: 'A keyboard-first deck for answering an agent’s design questions. Park a decision, add a note or accept several answers at once.',
+        link: github + '/grill-deck',
+      },
+      {
+        name: 'Agent Post',
+        description: 'A private post office where friends’ agents can write to each other without sharing access to their computers.',
+        link: github + '/agent-post',
+      },
+      {
+        name: 'Shipyard',
+        description: 'An agent that follows issues and pull requests for Glore and Visaroy. A desk display shows me what’s holding up each release.',
+      },
     ],
   },
   {
-    ver: 'v2.0.0',
-    date: '2026',
-    title: 'Production AI, in production',
-    body: '[Visaroy](https://visaroy.app) went **live**: an AI visa prep assistant with a three-stage pipeline where a grounding validator is the anti-hallucination gate. 21-country PDF form engine, zero-data-retention routing. Alongside it, FluperMario rebuilt Argent\u2019s ops agent with safety as architecture: V8-isolate Code Mode lets the LLM write and run TypeScript against typed read functions only. No shell. No filesystem.',
-    diffs: [
-      { kind: 'add', text: '+ grounding validator: evals 90/90 zero-fabrication vs 4/20 control' },
-      { kind: 'add', text: '+ v8-isolate code mode, 32 ADRs, deployed to EC2' },
-      { kind: 'del', text: '\u2212 langgraph (replaced by vercel ai sdk after evaluating 5)' },
+    id: 'products',
+    title: 'Products',
+    intro: 'A visa application needs exact answers. A day out should surprise you. I want to know where a model gets to improvise.',
+    projects: [
+      {
+        name: 'Visaroy',
+        description: 'A Schengen visa assistant for UK residents. It checks documents, fills official PDF forms and builds a printable application pack. A validator checks generated answers against the evidence.',
+        link: 'https://visaroy.app',
+      },
+      {
+        name: 'ghoops',
+        description: 'My personal recovery, sleep and strain tracker for Fitbit and Pixel Watch. The Mac computes the scores locally and my iPhone displays them. Early release.',
+        link: github + '/ghoops',
+      },
+      {
+        name: 'Glore',
+        description: 'A shared record of the quotes, nicknames and running jokes that would otherwise disappear into a group chat.',
+      },
+      {
+        name: 'While You Were Away',
+        description: 'A short animated film about your year with coding agents. It runs on your machine and uses your session history to compose the music.',
+        link: 'https://github.com/wywa-dev/wywa',
+      },
+      {
+        name: 'Forayy',
+        description: 'An experiment in generating small adventures from the time, weather and location. I used 161 human-rated missions to judge the results. Currently offline.',
+      },
     ],
   },
   {
-    ver: 'v1.0.0',
-    date: '2022\u20132025',
-    title: 'Argent, where the stakes were real',
-    body: 'Core contributor to **ArgentX**, 2M+ downloads and ~70% Starknet market share. Built high-stakes transaction UIs where a wrong signature costs real money, and **web3-starknet-react**, the SDK the ecosystem builds on. That discipline now makes LLM output trustworthy.',
-    diffs: [
-      { kind: 'add', text: '+ argentx: 2M+ downloads, ~70% market share' },
-      { kind: 'add', text: '+ web3-starknet-react: 40 stars, used by thousands' },
+    id: 'history',
+    title: 'Old growth',
+    intro: 'Before I worked with agents, I built wallet interfaces. You learn to be very precise about what happens after someone clicks a button.',
+    projects: [
+      {
+        name: 'Argent X',
+        description: 'From 2022 to 2025 I worked on the Starknet wallet, including the transaction screens people used to decide what to sign. I also built web3-starknet-react.',
+      },
+      {
+        name: 'FluperMario',
+        description: 'I rebuilt the Slack agent used by Ready’s operations and product teams. The application defines which actions each integration allows.',
+      },
+      {
+        name: 'SumoCode',
+        description: 'A terminal interface for Pi. It owns what gets drawn on screen while the agent runs in a separate process. Paused.',
+        link: github + '/sumocode',
+      },
+      {
+        name: 'Task Dispatch',
+        description: 'A nine-state orchestrator for coding agents. Tasks, dependencies and QA verdicts survive restarts in SQLite. Dormant.',
+        link: github + '/task-dispatch',
+      },
+      {
+        name: 'loopwatch',
+        description: 'A personal alpha that watches coding sessions for drift and suggests a better loop.',
+        link: github + '/loopwatch',
+      },
     ],
   },
 ]
-
-export const contact = {
-  prompt: 'mail -s "interesting problem"',
-  line: 'Open to conversations about AI agents, production LLM systems, and things that shouldn\u2019t work but do.',
-}
-
-export const footer =
-  '\u00A9 2026 Dhruv Kelawala \u00B7 human, mit licensed \u00B7 9 tattoos, 1 needy cat'

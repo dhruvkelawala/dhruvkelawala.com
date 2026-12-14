@@ -1,89 +1,804 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-14T13:30:00Z",
+  "generatedAt": "2026-12-14T10:36:51Z",
   "title": "Design System: dhruvkelawala.com",
   "extensions": {
     "colorMeta": {
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#101214", "tonalRamp": ["#0a0b0c", "#101214", "#16181a", "#2a2f33", "#5a6167", "#9aa3a0", "#c3c9c6", "#e6e8e7"] },
-      "signal-amber": { "role": "primary", "displayName": "Signal Amber", "canonical": "#e8a33d", "tonalRamp": ["#4d360f", "#7a5617", "#a8751f", "#d1922c", "#e8a33d", "#eeb661", "#f4ca8d", "#fadfba"] },
-      "diff-added": { "role": "secondary", "displayName": "Diff Added", "canonical": "#7ee2a8", "tonalRamp": ["#17352a", "#21523d", "#2c7050", "#41996c", "#7ee2a8", "#a8eac1", "#c8f2d9", "#e5f9ee"] },
-      "diff-removed": { "role": "secondary", "displayName": "Diff Removed", "canonical": "#ff9d9d", "tonalRamp": ["#3d1717", "#5a2222", "#783030", "#a04949", "#ff9d9d", "#ffb5b5", "#ffcccc", "#ffe5e5"] }
+      "ink": {
+        "role": "primary",
+        "displayName": "Garden Ink",
+        "canonical": "#0b3031",
+        "tonalRamp": [
+          "oklch(15% 0.0408 197.7)",
+          "oklch(26% 0.0408 197.7)",
+          "oklch(38% 0.0408 197.7)",
+          "oklch(49% 0.0408 197.7)",
+          "oklch(61% 0.0408 197.7)",
+          "oklch(72% 0.0408 197.7)",
+          "oklch(84% 0.0408 197.7)",
+          "oklch(95% 0.0408 197.7)"
+        ]
+      },
+      "leaf": {
+        "role": "primary",
+        "displayName": "Young Leaf",
+        "canonical": "#cbef73",
+        "tonalRamp": [
+          "oklch(15% 0.1562 123.0)",
+          "oklch(26% 0.1562 123.0)",
+          "oklch(38% 0.1562 123.0)",
+          "oklch(49% 0.1562 123.0)",
+          "oklch(61% 0.1562 123.0)",
+          "oklch(72% 0.1562 123.0)",
+          "oklch(84% 0.1562 123.0)",
+          "oklch(95% 0.1562 123.0)"
+        ]
+      },
+      "ink-hover": {
+        "role": "primary",
+        "displayName": "Pine",
+        "canonical": "#215951",
+        "tonalRamp": [
+          "oklch(15% 0.0600 182.5)",
+          "oklch(26% 0.0600 182.5)",
+          "oklch(38% 0.0600 182.5)",
+          "oklch(49% 0.0600 182.5)",
+          "oklch(61% 0.0600 182.5)",
+          "oklch(72% 0.0600 182.5)",
+          "oklch(84% 0.0600 182.5)",
+          "oklch(95% 0.0600 182.5)"
+        ]
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Summer Sky",
+        "canonical": "#87d6f6",
+        "tonalRamp": [
+          "oklch(15% 0.0896 225.8)",
+          "oklch(26% 0.0896 225.8)",
+          "oklch(38% 0.0896 225.8)",
+          "oklch(49% 0.0896 225.8)",
+          "oklch(61% 0.0896 225.8)",
+          "oklch(72% 0.0896 225.8)",
+          "oklch(84% 0.0896 225.8)",
+          "oklch(95% 0.0896 225.8)"
+        ]
+      },
+      "title-ink": {
+        "role": "secondary",
+        "displayName": "Fir",
+        "canonical": "#0c3835",
+        "tonalRamp": [
+          "oklch(15% 0.0469 188.5)",
+          "oklch(26% 0.0469 188.5)",
+          "oklch(38% 0.0469 188.5)",
+          "oklch(49% 0.0469 188.5)",
+          "oklch(61% 0.0469 188.5)",
+          "oklch(72% 0.0469 188.5)",
+          "oklch(84% 0.0469 188.5)",
+          "oklch(95% 0.0469 188.5)"
+        ]
+      },
+      "title-edge": {
+        "role": "secondary",
+        "displayName": "Warm Chalk",
+        "canonical": "#fff6ca",
+        "tonalRamp": [
+          "oklch(15% 0.0576 97.7)",
+          "oklch(26% 0.0576 97.7)",
+          "oklch(38% 0.0576 97.7)",
+          "oklch(49% 0.0576 97.7)",
+          "oklch(61% 0.0576 97.7)",
+          "oklch(72% 0.0576 97.7)",
+          "oklch(84% 0.0576 97.7)",
+          "oklch(95% 0.0576 97.7)"
+        ]
+      },
+      "ground-shadow": {
+        "role": "secondary",
+        "displayName": "Grass Shadow",
+        "canonical": "#254f32",
+        "tonalRamp": [
+          "oklch(15% 0.0685 152.1)",
+          "oklch(26% 0.0685 152.1)",
+          "oklch(38% 0.0685 152.1)",
+          "oklch(49% 0.0685 152.1)",
+          "oklch(61% 0.0685 152.1)",
+          "oklch(72% 0.0685 152.1)",
+          "oklch(84% 0.0685 152.1)",
+          "oklch(95% 0.0685 152.1)"
+        ]
+      },
+      "water": {
+        "role": "secondary",
+        "displayName": "Water Drop",
+        "canonical": "#69eef7",
+        "tonalRamp": [
+          "oklch(15% 0.1165 201.4)",
+          "oklch(26% 0.1165 201.4)",
+          "oklch(38% 0.1165 201.4)",
+          "oklch(49% 0.1165 201.4)",
+          "oklch(61% 0.1165 201.4)",
+          "oklch(72% 0.1165 201.4)",
+          "oklch(84% 0.1165 201.4)",
+          "oklch(95% 0.1165 201.4)"
+        ]
+      },
+      "birds": {
+        "role": "secondary",
+        "displayName": "Distant Teal",
+        "canonical": "#327481",
+        "tonalRamp": [
+          "oklch(15% 0.0693 212.5)",
+          "oklch(26% 0.0693 212.5)",
+          "oklch(38% 0.0693 212.5)",
+          "oklch(49% 0.0693 212.5)",
+          "oklch(61% 0.0693 212.5)",
+          "oklch(72% 0.0693 212.5)",
+          "oklch(84% 0.0693 212.5)",
+          "oklch(95% 0.0693 212.5)"
+        ]
+      },
+      "soil": {
+        "role": "secondary",
+        "displayName": "Soil",
+        "canonical": "#734331",
+        "tonalRamp": [
+          "oklch(15% 0.0726 41.2)",
+          "oklch(26% 0.0726 41.2)",
+          "oklch(38% 0.0726 41.2)",
+          "oklch(49% 0.0726 41.2)",
+          "oklch(61% 0.0726 41.2)",
+          "oklch(72% 0.0726 41.2)",
+          "oklch(84% 0.0726 41.2)",
+          "oklch(95% 0.0726 41.2)"
+        ]
+      },
+      "soil-light": {
+        "role": "secondary",
+        "displayName": "Sunlit Clay",
+        "canonical": "#b2663d",
+        "tonalRamp": [
+          "oklch(15% 0.1126 47.8)",
+          "oklch(26% 0.1126 47.8)",
+          "oklch(38% 0.1126 47.8)",
+          "oklch(49% 0.1126 47.8)",
+          "oklch(61% 0.1126 47.8)",
+          "oklch(72% 0.1126 47.8)",
+          "oklch(84% 0.1126 47.8)",
+          "oklch(95% 0.1126 47.8)"
+        ]
+      },
+      "soil-mid": {
+        "role": "secondary",
+        "displayName": "Clay",
+        "canonical": "#854731",
+        "tonalRamp": [
+          "oklch(15% 0.0913 40.1)",
+          "oklch(26% 0.0913 40.1)",
+          "oklch(38% 0.0913 40.1)",
+          "oklch(49% 0.0913 40.1)",
+          "oklch(61% 0.0913 40.1)",
+          "oklch(72% 0.0913 40.1)",
+          "oklch(84% 0.0913 40.1)",
+          "oklch(95% 0.0913 40.1)"
+        ]
+      },
+      "soil-dark": {
+        "role": "secondary",
+        "displayName": "Dark Loam",
+        "canonical": "#543a33",
+        "tonalRamp": [
+          "oklch(15% 0.0391 35.6)",
+          "oklch(26% 0.0391 35.6)",
+          "oklch(38% 0.0391 35.6)",
+          "oklch(49% 0.0391 35.6)",
+          "oklch(61% 0.0391 35.6)",
+          "oklch(72% 0.0391 35.6)",
+          "oklch(84% 0.0391 35.6)",
+          "oklch(95% 0.0391 35.6)"
+        ]
+      },
+      "diff-removed": {
+        "role": "secondary",
+        "displayName": "Brick",
+        "canonical": "#982a25",
+        "tonalRamp": [
+          "oklch(15% 0.1467 27.3)",
+          "oklch(26% 0.1467 27.3)",
+          "oklch(38% 0.1467 27.3)",
+          "oklch(49% 0.1467 27.3)",
+          "oklch(61% 0.1467 27.3)",
+          "oklch(72% 0.1467 27.3)",
+          "oklch(84% 0.1467 27.3)",
+          "oklch(95% 0.1467 27.3)"
+        ]
+      },
+      "diff-added": {
+        "role": "secondary",
+        "displayName": "Holly",
+        "canonical": "#08603b",
+        "tonalRamp": [
+          "oklch(15% 0.0978 158.0)",
+          "oklch(26% 0.0978 158.0)",
+          "oklch(38% 0.0978 158.0)",
+          "oklch(49% 0.0978 158.0)",
+          "oklch(61% 0.0978 158.0)",
+          "oklch(72% 0.0978 158.0)",
+          "oklch(84% 0.0978 158.0)",
+          "oklch(95% 0.0978 158.0)"
+        ]
+      },
+      "verdict": {
+        "role": "secondary",
+        "displayName": "Forest",
+        "canonical": "#125833",
+        "tonalRamp": [
+          "oklch(15% 0.0916 154.9)",
+          "oklch(26% 0.0916 154.9)",
+          "oklch(38% 0.0916 154.9)",
+          "oklch(49% 0.0916 154.9)",
+          "oklch(61% 0.0916 154.9)",
+          "oklch(72% 0.0916 154.9)",
+          "oklch(84% 0.0916 154.9)",
+          "oklch(95% 0.0916 154.9)"
+        ]
+      },
+      "selection": {
+        "role": "secondary",
+        "displayName": "Buttercup",
+        "canonical": "#f8d370",
+        "tonalRamp": [
+          "oklch(15% 0.1252 89.2)",
+          "oklch(26% 0.1252 89.2)",
+          "oklch(38% 0.1252 89.2)",
+          "oklch(49% 0.1252 89.2)",
+          "oklch(61% 0.1252 89.2)",
+          "oklch(72% 0.1252 89.2)",
+          "oklch(84% 0.1252 89.2)",
+          "oklch(95% 0.1252 89.2)"
+        ]
+      },
+      "earth": {
+        "role": "neutral",
+        "displayName": "Deep Earth",
+        "canonical": "#0c3334",
+        "tonalRamp": [
+          "oklch(15% 0.0426 197.5)",
+          "oklch(26% 0.0426 197.5)",
+          "oklch(38% 0.0426 197.5)",
+          "oklch(49% 0.0426 197.5)",
+          "oklch(61% 0.0426 197.5)",
+          "oklch(72% 0.0426 197.5)",
+          "oklch(84% 0.0426 197.5)",
+          "oklch(95% 0.0426 197.5)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cream Paper",
+        "canonical": "#fff9e8",
+        "tonalRamp": [
+          "oklch(15% 0.0232 90.7)",
+          "oklch(26% 0.0232 90.7)",
+          "oklch(38% 0.0232 90.7)",
+          "oklch(49% 0.0232 90.7)",
+          "oklch(61% 0.0232 90.7)",
+          "oklch(72% 0.0232 90.7)",
+          "oklch(84% 0.0232 90.7)",
+          "oklch(95% 0.0232 90.7)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Pale Sage",
+        "canonical": "#c8ddd0",
+        "tonalRamp": [
+          "oklch(15% 0.0286 158.6)",
+          "oklch(26% 0.0286 158.6)",
+          "oklch(38% 0.0286 158.6)",
+          "oklch(49% 0.0286 158.6)",
+          "oklch(61% 0.0286 158.6)",
+          "oklch(72% 0.0286 158.6)",
+          "oklch(84% 0.0286 158.6)",
+          "oklch(95% 0.0286 158.6)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Spruce Line",
+        "canonical": "#396061",
+        "tonalRamp": [
+          "oklch(15% 0.0442 197.8)",
+          "oklch(26% 0.0442 197.8)",
+          "oklch(38% 0.0442 197.8)",
+          "oklch(49% 0.0442 197.8)",
+          "oklch(61% 0.0442 197.8)",
+          "oklch(72% 0.0442 197.8)",
+          "oklch(84% 0.0442 197.8)",
+          "oklch(95% 0.0442 197.8)"
+        ]
+      },
+      "scrollbar": {
+        "role": "neutral",
+        "displayName": "Fern",
+        "canonical": "#5b907d",
+        "tonalRamp": [
+          "oklch(15% 0.0640 169.5)",
+          "oklch(26% 0.0640 169.5)",
+          "oklch(38% 0.0640 169.5)",
+          "oklch(49% 0.0640 169.5)",
+          "oklch(61% 0.0640 169.5)",
+          "oklch(72% 0.0640 169.5)",
+          "oklch(84% 0.0640 169.5)",
+          "oklch(95% 0.0640 169.5)"
+        ]
+      },
+      "backdrop": {
+        "role": "neutral",
+        "displayName": "Evening Shade",
+        "canonical": "rgb(7 34 38 / 55%)",
+        "tonalRamp": [
+          "oklch(15% 0.0331 208.7 / 55%)",
+          "oklch(26% 0.0331 208.7 / 55%)",
+          "oklch(38% 0.0331 208.7 / 55%)",
+          "oklch(49% 0.0331 208.7 / 55%)",
+          "oklch(61% 0.0331 208.7 / 55%)",
+          "oklch(72% 0.0331 208.7 / 55%)",
+          "oklch(84% 0.0331 208.7 / 55%)",
+          "oklch(95% 0.0331 208.7 / 55%)"
+        ]
+      },
+      "close-hover": {
+        "role": "neutral",
+        "displayName": "Sand",
+        "canonical": "#f1e6c8",
+        "tonalRamp": [
+          "oklch(15% 0.0413 90.3)",
+          "oklch(26% 0.0413 90.3)",
+          "oklch(38% 0.0413 90.3)",
+          "oklch(49% 0.0413 90.3)",
+          "oklch(61% 0.0413 90.3)",
+          "oklch(72% 0.0413 90.3)",
+          "oklch(84% 0.0413 90.3)",
+          "oklch(95% 0.0413 90.3)"
+        ]
+      },
+      "sheet-note": {
+        "role": "neutral",
+        "displayName": "Deep Sage",
+        "canonical": "#3e5550",
+        "tonalRamp": [
+          "oklch(15% 0.0293 180.0)",
+          "oklch(26% 0.0293 180.0)",
+          "oklch(38% 0.0293 180.0)",
+          "oklch(49% 0.0293 180.0)",
+          "oklch(61% 0.0293 180.0)",
+          "oklch(72% 0.0293 180.0)",
+          "oklch(84% 0.0293 180.0)",
+          "oklch(95% 0.0293 180.0)"
+        ]
+      },
+      "sheet-line": {
+        "role": "neutral",
+        "displayName": "Sage Line",
+        "canonical": "#cad2b4",
+        "tonalRamp": [
+          "oklch(15% 0.0414 119.4)",
+          "oklch(26% 0.0414 119.4)",
+          "oklch(38% 0.0414 119.4)",
+          "oklch(49% 0.0414 119.4)",
+          "oklch(61% 0.0414 119.4)",
+          "oklch(72% 0.0414 119.4)",
+          "oklch(84% 0.0414 119.4)",
+          "oklch(95% 0.0414 119.4)"
+        ]
+      },
+      "diff-paper": {
+        "role": "neutral",
+        "displayName": "Parchment",
+        "canonical": "#f1eedb",
+        "tonalRamp": [
+          "oklch(15% 0.0253 99.5)",
+          "oklch(26% 0.0253 99.5)",
+          "oklch(38% 0.0253 99.5)",
+          "oklch(49% 0.0253 99.5)",
+          "oklch(61% 0.0253 99.5)",
+          "oklch(72% 0.0253 99.5)",
+          "oklch(84% 0.0253 99.5)",
+          "oklch(95% 0.0253 99.5)"
+        ]
+      },
+      "plain-earth": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "#fffcf3",
+        "tonalRamp": [
+          "oklch(15% 0.0123 91.5)",
+          "oklch(26% 0.0123 91.5)",
+          "oklch(38% 0.0123 91.5)",
+          "oklch(49% 0.0123 91.5)",
+          "oklch(61% 0.0123 91.5)",
+          "oklch(72% 0.0123 91.5)",
+          "oklch(84% 0.0123 91.5)",
+          "oklch(95% 0.0123 91.5)"
+        ]
+      },
+      "plain-paper": {
+        "role": "neutral",
+        "displayName": "Evergreen",
+        "canonical": "#103634",
+        "tonalRamp": [
+          "oklch(15% 0.0426 190.3)",
+          "oklch(26% 0.0426 190.3)",
+          "oklch(38% 0.0426 190.3)",
+          "oklch(49% 0.0426 190.3)",
+          "oklch(61% 0.0426 190.3)",
+          "oklch(72% 0.0426 190.3)",
+          "oklch(84% 0.0426 190.3)",
+          "oklch(95% 0.0426 190.3)"
+        ]
+      },
+      "plain-leaf": {
+        "role": "primary",
+        "displayName": "Ivy",
+        "canonical": "#18654d",
+        "tonalRamp": [
+          "oklch(15% 0.0831 167.5)",
+          "oklch(26% 0.0831 167.5)",
+          "oklch(38% 0.0831 167.5)",
+          "oklch(49% 0.0831 167.5)",
+          "oklch(61% 0.0831 167.5)",
+          "oklch(72% 0.0831 167.5)",
+          "oklch(84% 0.0831 167.5)",
+          "oklch(95% 0.0831 167.5)"
+        ]
+      },
+      "plain-line": {
+        "role": "neutral",
+        "displayName": "Silver Sage",
+        "canonical": "#ccd9cb",
+        "tonalRamp": [
+          "oklch(15% 0.0236 143.4)",
+          "oklch(26% 0.0236 143.4)",
+          "oklch(38% 0.0236 143.4)",
+          "oklch(49% 0.0236 143.4)",
+          "oklch(61% 0.0236 143.4)",
+          "oklch(72% 0.0236 143.4)",
+          "oklch(84% 0.0236 143.4)",
+          "oklch(95% 0.0236 143.4)"
+        ]
+      },
+      "plain-secondary": {
+        "role": "neutral",
+        "displayName": "Olive Ink",
+        "canonical": "#294840",
+        "tonalRamp": [
+          "oklch(15% 0.0397 175.8)",
+          "oklch(26% 0.0397 175.8)",
+          "oklch(38% 0.0397 175.8)",
+          "oklch(49% 0.0397 175.8)",
+          "oklch(61% 0.0397 175.8)",
+          "oklch(72% 0.0397 175.8)",
+          "oklch(84% 0.0397 175.8)",
+          "oklch(95% 0.0397 175.8)"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Masthead name only, once per page." },
-      "headline": { "displayName": "Headline", "purpose": "Release titles." },
-      "body": { "displayName": "Body", "purpose": "Release prose at 66ch measure." },
-      "label": { "displayName": "Label / Data", "purpose": "Versions, dates, diffs, emails, rail. Machine-emitted text only." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Garden title above the skyline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Garden work sections and contact heading."
+      },
+      "sheet-heading": {
+        "displayName": "Sheet Heading",
+        "purpose": "Garden log and check names."
+      },
+      "thesis": {
+        "displayName": "Thesis",
+        "purpose": "The line beneath the garden title."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Name next to the flower."
+      },
+      "contact": {
+        "displayName": "Contact",
+        "purpose": "Footer email."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Work section introductions and contact copy."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project titles."
+      },
+      "project": {
+        "displayName": "Project",
+        "purpose": "Descriptions in the garden view."
+      },
+      "sheet": {
+        "displayName": "Sheet",
+        "purpose": "Check explanations and log text."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Actions inside the dialog."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text and example inputs."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Weed hints, trial summaries and garden log."
+      },
+      "work-link": {
+        "displayName": "Work Link",
+        "purpose": "Link from the garden to the work."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "View switch, form labels and reset."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Credits and dialog notes."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Removed and added lines in checks."
+      },
+      "plain-display": {
+        "displayName": "Plain Display",
+        "purpose": "Plain view heading."
+      },
+      "plain-headline": {
+        "displayName": "Plain Headline",
+        "purpose": "Plain section titles."
+      },
+      "plain-lead": {
+        "displayName": "Plain Lead",
+        "purpose": "Opening paragraph in plain view."
+      },
+      "plain-title": {
+        "displayName": "Plain Title",
+        "purpose": "Plain project names."
+      },
+      "plain-project": {
+        "displayName": "Plain Project",
+        "purpose": "Plain project descriptions."
+      }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "chalk-edge",
+        "value": "0 .027em #fff6ca",
+        "purpose": "Text shadow along the lower edge of the garden title."
+      },
+      {
+        "name": "soil",
+        "value": "12px -5px #b2663d, -14px -11px #854731, 2px -16px #b2663d, 21px 5px #734331, -23px 2px #543a33",
+        "purpose": "Extra pixels around the central clod of soil during a pull."
+      }
+    ],
     "motion": [
-      { "name": "diff-apply", "value": "450ms cubic-bezier(0.16, 1, 0.3, 1), 90ms line stagger, once on viewport entry", "purpose": "The single authored moment: a release's diff applies itself. Disabled under prefers-reduced-motion." },
-      { "name": "link-recolor", "value": "transition-colors 150ms", "purpose": "Links shift text+decoration to Signal Amber on hover. Color-only; no transform." }
+      {
+        "name": "water",
+        "value": "5s steps(6) infinite",
+        "purpose": "Tip the watering can."
+      },
+      {
+        "name": "drops",
+        "value": "5s steps(12) infinite",
+        "purpose": "Release water with the can."
+      },
+      {
+        "name": "fly",
+        "value": "7s steps(45) infinite",
+        "purpose": "Move the bee above the grass."
+      },
+      {
+        "name": "breathe",
+        "value": "2.4s steps(4) infinite",
+        "purpose": "Move unpulled weeds at staggered intervals."
+      },
+      {
+        "name": "beckon",
+        "value": "2s steps(4) infinite",
+        "purpose": "Raise the suggested hint."
+      },
+      {
+        "name": "pluck",
+        "value": ".34s steps(7) forwards",
+        "purpose": "Lift the weed before opening the dialog."
+      },
+      {
+        "name": "scatter",
+        "value": ".34s steps(6) forwards",
+        "purpose": "Throw soil during the pull."
+      },
+      {
+        "name": "grow",
+        "value": ".48s steps(6)",
+        "purpose": "Show a seed or bloom."
+      }
     ],
     "breakpoints": [
-      { "name": "lg", "value": "1024px", "note": "Two-column rail+main above; stacked rail-as-header below." }
+      {
+        "name": "hill",
+        "value": "7/5",
+        "note": "Maximum aspect ratio for the hill landscape."
+      },
+      {
+        "name": "plot",
+        "value": "4/5",
+        "note": "Maximum aspect ratio for the portrait plot."
+      },
+      {
+        "name": "stack",
+        "value": "720px",
+        "note": "Stack introductions above projects."
+      },
+      {
+        "name": "garden-bar",
+        "value": "650px",
+        "note": "Compact the garden controls."
+      },
+      {
+        "name": "header",
+        "value": "560px",
+        "note": "Keep only the view switch alongside the name."
+      },
+      {
+        "name": "hints",
+        "value": "460px",
+        "note": "Move the outer hints in from the edges."
+      },
+      {
+        "name": "narrow",
+        "value": "370px",
+        "note": "Tighten the gutters and navigation."
+      },
+      {
+        "name": "trial",
+        "value": "850px",
+        "note": "Maximum height for releasing a sticky introduction with an open trial."
+      },
+      {
+        "name": "short",
+        "value": "620px",
+        "note": "Maximum height for a shorter title and smaller sprites."
+      },
+      {
+        "name": "short-work",
+        "value": "600px",
+        "note": "Maximum height for static section introductions."
+      }
     ]
   },
   "components": [
     {
-      "name": "Link",
-      "kind": "custom",
-      "refersTo": "link",
-      "description": "The only interactive primitive: hairline underline at rest, amber on hover/focus.",
-      "html": "<a class=\"ds-link\" href=\"#\">visaroy.app</a>",
-      "css": ".ds-link { color: #e6e8e7; text-decoration: underline; text-decoration-color: #2a2f33; text-underline-offset: 3px; transition: color 150ms; font-family: 'JetBrains Mono', monospace; font-size: 13px; } .ds-link:hover { color: #e8a33d; text-decoration-color: #e8a33d; } .ds-link:focus-visible { outline: 2px solid #e8a33d; outline-offset: 3px; }"
-    },
-    {
-      "name": "Release Entry",
-      "kind": "custom",
-      "description": "A dated release: version line, title, prose, diff block.",
-      "html": "<article class=\"ds-release\"><p class=\"ds-ver\">v2.2.0 <span>· 2026</span></p><h3 class=\"ds-title\">Agent infrastructure</h3><p class=\"ds-prose\">The plumbing AI products run on.</p></article>",
-      "css": ".ds-release { border-top: 1px solid #2a2f33; padding: 28px 0; } .ds-ver { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: #e8a33d; font-variant-numeric: tabular-nums; } .ds-ver span { color: #9aa3a0; font-weight: 400; } .ds-title { margin: 6px 0 12px; font-family: Archivo, system-ui, sans-serif; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: #e6e8e7; } .ds-prose { margin: 0; max-width: 66ch; font-family: Spectral, Georgia, serif; font-size: 17px; line-height: 1.7; color: #c3c9c6; }"
-    },
-    {
-      "name": "Diff Line",
-      "kind": "custom",
-      "description": "Evidence line; green for added, red for removed. Tabular mono.",
-      "html": "<div class=\"ds-diff\"><span class=\"ds-add\">+ grounding validator: evals 90/90 zero-fabrication vs 4/20 control</span><span class=\"ds-del\">− langgraph (replaced by vercel ai sdk)</span></div>",
-      "css": ".ds-diff { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.9; font-variant-numeric: tabular-nums; white-space: pre-wrap; } .ds-add { color: #7ee2a8; display: block; } .ds-del { color: #ff9d9d; display: block; }"
-    },
-    {
-      "name": "Rail",
+      "name": "Plain view",
       "kind": "nav",
-      "description": "Sticky monospace identity/contact column; becomes a header block below 1024px.",
-      "html": "<aside class=\"ds-rail\"><p class=\"ds-name\">Dhruv Kelawala</p>product engineer<br/>London, UK</aside>",
-      "css": ".ds-rail { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 2; color: #9aa3a0; font-variant-numeric: tabular-nums; } .ds-name { margin: 0; color: #e6e8e7; font-weight: 500; }"
+      "refersTo": "view-switch",
+      "description": "Switch from the garden to the text view.",
+      "html": "<div style=\"background:#87d6f6;padding:16px\"><a class=\"ds-view-switch\" href=\"?view=plain\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 5h10M7 10h10M7 15h10M3 5h.1M3 10h.1M3 15h.1\"/></svg>Plain view</a></div>",
+      "css": ".ds-view-switch{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;text-decoration:none;text-underline-offset:.2em;border:0;padding:0;background:none;font:700 .9375rem/1.5 var(--body,'Figtree Variable',sans-serif);min-height:44px;border:1.5px solid currentColor;color:var(--ink,#0b3031);padding:0 16px;border-radius:10px}.ds-view-switch:hover{background:var(--ink,#0b3031);border-color:var(--ink,#0b3031);color:var(--paper,#fff9e8)}.ds-view-switch:focus-visible{outline:3px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Explore my work",
+      "kind": "nav",
+      "refersTo": "work-link",
+      "description": "Skip directly to the projects.",
+      "html": "<a class=\"ds-work-link\" href=\"#work\">Explore my work<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 3v14M4 11l6 6 6-6\"/></svg></a>",
+      "css": ".ds-work-link{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;text-decoration:none;text-underline-offset:.2em;border:0;padding:0;background:none;font:750 1.125rem/1.5 var(--body,'Figtree Variable',sans-serif);gap:12px;min-height:52px;border:2px solid var(--ink,#0b3031);color:var(--ink,#0b3031);background:var(--paper,#fff9e8);padding:0 22px;border-radius:10px}.ds-work-link:hover{background:var(--leaf,#cbef73)}.ds-work-link:focus-visible{outline:3px solid currentColor;outline-offset:4px}"
+    },
+    {
+      "name": "Garden log",
+      "kind": "button",
+      "refersTo": "log-trigger",
+      "description": "Show the number of planted rules.",
+      "html": "<button class=\"ds-log-trigger\" type=\"button\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 5C8 3 4 3 2 4v12c3-1 6-1 8 1 2-2 5-2 8-1V4c-2-1-6-1-8 1v12\"/></svg>Rules 1/12</button>",
+      "css": ".ds-log-trigger{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;text-decoration:none;text-underline-offset:.2em;border:0;padding:0;background:none;font:750 1rem/1.5 var(--body,'Figtree Variable',sans-serif);min-height:46px;gap:6px;font-variant-numeric:tabular-nums;color:var(--paper,#fff9e8);background:var(--ink,#0b3031);padding:0 16px;border-radius:10px}.ds-log-trigger:hover{color:var(--leaf,#cbef73)}.ds-log-trigger:focus-visible{outline:3px solid currentColor;outline-offset:4px}.ds-log-trigger:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Dialog action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Return to the garden after a check.",
+      "html": "<div style=\"background:var(--paper,#fff9e8);padding:16px\"><button class=\"ds-button-primary\" type=\"button\">Back to garden</button></div>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;text-decoration:none;text-underline-offset:.2em;border:0;padding:0;background:none;font:750 1.0625rem/1.5 var(--body,'Figtree Variable',sans-serif);min-height:46px;color:var(--paper,#fff9e8);background:var(--ink,#0b3031);padding:0 18px;border-radius:10px}.ds-button-primary:hover{background:#215951}.ds-button-primary:focus-visible{outline:3px solid currentColor;outline-offset:4px}.ds-button-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Run another example in the same dialog.",
+      "html": "<div style=\"background:var(--paper,#fff9e8);padding:16px\"><button class=\"ds-button-secondary\" type=\"button\">Run again<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v5h5M3 8a7 7 0 1 1 .5 5\"/></svg></button></div>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;text-decoration:none;text-underline-offset:.2em;border:0;padding:0;background:none;font:750 1.0625rem/1.5 var(--body,'Figtree Variable',sans-serif);min-height:46px;color:var(--ink,#0b3031)}.ds-button-secondary:hover{text-decoration:underline}.ds-button-secondary:focus-visible{outline:3px solid currentColor;outline-offset:4px}.ds-button-secondary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Check diff",
+      "kind": "custom",
+      "refersTo": "diff",
+      "description": "Show the guard added to a reviewer.",
+      "html": "<div class=\"ds-diff\"><code>− post(comment)</code><code>+ if (changed.has(file)) post(comment)</code></div>",
+      "css": ".ds-diff{background:#f1eedb;padding:14px;border-radius:8px}.ds-diff code{display:block;color:#982a25;font:400 .875rem/1.65 var(--mono,'JetBrains Mono',monospace);overflow-wrap:anywhere}.ds-diff code+code{color:#08603b;margin-top:6px}"
+    },
+    {
+      "name": "Example selector",
+      "kind": "input",
+      "refersTo": "trial-select",
+      "description": "Choose a fixed action to check.",
+      "html": "<label class=\"ds-trial\">Example agent action<select><option>Comment on weeds.ts</option><option>Comment on ghost.ts</option><option>Comment on soil.ts</option><option>Comment on old.ts</option><option>Comment on garden.ts</option></select></label>",
+      "css": ".ds-trial{display:block;max-width:340px;background:var(--earth,#0c3334);color:var(--paper,#fff9e8);padding:16px;font:700 .9375rem/1.5 var(--body,'Figtree Variable',sans-serif)}.ds-trial select{display:block;width:100%;padding:9px;margin:6px 0 12px;font:500 1rem/1.5 var(--body,'Figtree Variable',sans-serif);background:var(--paper,#fff9e8);color:var(--ink,#0b3031);border-radius:8px;cursor:pointer}.ds-trial select:focus-visible{outline:3px solid currentColor;outline-offset:4px;outline-color:var(--leaf,#cbef73)}"
+    },
+    {
+      "name": "Work index",
+      "kind": "nav",
+      "refersTo": "work-nav",
+      "description": "Jump to a project section or return to the top.",
+      "html": "<nav aria-label=\"Work\" class=\"ds-index\"><a href=\"#tools\">Garden tools</a><a href=\"#products\">Products</a><a href=\"#history\">Old growth</a><a href=\"#top\" aria-label=\"Back to top\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 17V3M4 9l6-6 6 6\"/></svg></a></nav>",
+      "css": ".ds-index{display:flex;align-items:center;gap:clamp(18px,4vw,48px);background:var(--earth,#0c3334);color:var(--paper,#fff9e8);font:700 1rem/1.5 var(--body,'Figtree Variable',sans-serif);border-bottom:1px solid var(--line,#396061)}.ds-index a{min-height:68px;display:inline-flex;align-items:center;color:inherit;text-decoration:none}.ds-index a:last-child{min-width:36px;margin-left:auto;justify-content:center}.ds-index a:hover{color:var(--leaf,#cbef73)}.ds-index a:focus-visible{outline:3px solid currentColor;outline-offset:4px}@media(max-width:720px){.ds-index{font-size:.9375rem;gap:16px}.ds-index a{min-height:58px}}@media(max-width:370px){.ds-index{font-size:.875rem;gap:10px}}"
+    },
+    {
+      "name": "Garden project",
+      "kind": "custom",
+      "refersTo": "project-link",
+      "description": "A linked project name with its description.",
+      "html": "<article class=\"ds-project\"><a href=\"https://github.com/dhruvkelawala/grill-deck\">grill-deck<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 16 16 4M5 4h11v11\"/></svg></a><p>A keyboard-first deck for answering an agent’s design questions. Park a decision, add a note or accept several answers at once.</p></article>",
+      "css": ".ds-project{background:var(--earth,#0c3334);padding:16px;color:var(--secondary,#c8ddd0);font:500 1.0625rem/1.55 var(--body,'Figtree Variable',sans-serif)}.ds-project a{display:inline-flex;align-items:center;gap:5px;color:var(--leaf,#cbef73);font:750 1.375rem/1.5 var(--body,'Figtree Variable',sans-serif);letter-spacing:-.025em;text-decoration:none;text-underline-offset:.2em}.ds-project a:hover{text-decoration:underline}.ds-project a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.ds-project p{margin:6px 0 0}"
+    },
+    {
+      "name": "Plain project",
+      "kind": "custom",
+      "refersTo": "plain-project-link",
+      "description": "A linked project name with its description.",
+      "html": "<article class=\"ds-plain-project\"><a href=\"https://github.com/dhruvkelawala/grill-deck\">grill-deck<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 16 16 4M5 4h11v11\"/></svg></a><p>A keyboard-first deck for answering an agent’s design questions. Park a decision, add a note or accept several answers at once.</p></article>",
+      "css": ".ds-plain-project{--earth:#fffcf3;--leaf:#18654d;--secondary:#294840;background:var(--earth,#0c3334);padding:16px;color:var(--secondary,#c8ddd0);font:500 1rem/1.55 var(--body,'Figtree Variable',sans-serif)}.ds-plain-project a{display:inline-flex;align-items:center;gap:5px;color:var(--leaf,#cbef73);font:750 1.125rem/1.5 var(--body,'Figtree Variable',sans-serif);letter-spacing:-.025em;text-decoration:none;text-underline-offset:.2em}.ds-plain-project a:hover{text-decoration:underline}.ds-plain-project a:focus-visible{outline:3px solid currentColor;outline-offset:4px}.ds-plain-project p{margin:3px 0 0}"
     }
   ],
   "narrative": {
-    "northStar": "The Release Notes",
-    "overview": "The site is a career rendered as its own version history: version numbers, dated releases, and diff lines carry the evidence; serif prose explains it. The interface recedes; the artifact leads. Two textures do all the work: serif prose (the human explaining the work) and monospace data (the machine's record of it). There is no imagery, no canvas, no ornament — density of verifiable fact is the decoration. Confirmed anti-reference: the dark portfolio default of 3D hero, cards, glow, custom cursor, and scroll-reveal opacity gates.",
+    "northStar": "The London Allotment",
+    "overview": "Apple trees frame a London skyline. A gardener in a straw hat waters the grass. Each weed has its own face and a mistake to explain. Pulling one opens a small code review. A planted rule leaves flowers in the meadow and keeps that weed from returning.\n\nKeep the scenery rich and the reading surfaces quiet. Below the grass, illustrations introduce sections of work on deep green. Plain view brings the same project list and contact details onto ivory paper, with a short serif introduction.",
     "keyCharacteristics": [
-      "Flat ink ground; hairline rules are the only depth",
-      "One signal color (amber), spent only on meaning",
-      "Serif prose at reading measure; mono for anything the machine would say",
-      "One authored motion: diffs applying themselves",
-      "Updates are data edits — one release entry in src/content/site.ts"
+      "Crisp pixel art with live HTML labels and controls",
+      "Dark green lettering against summer sky or cream paper",
+      "A visible change of plant and a written result for each check",
+      "Ruled project lists with a common reading order across views"
     ],
     "rules": [
-      { "name": "The Signal Budget Rule", "body": "Amber appears only where it marks meaning: a version, a prompt, an emphasis, a focus, a selection. If amber decorates, it was spent wrong.", "section": "colors" },
-      { "name": "The Evidence Rule", "body": "Diff green and red exist only inside diff lines. They encode +/− semantics; they are never status colors, chart colors, or accents.", "section": "colors" },
-      { "name": "The Measure Rule", "body": "Serif prose wraps at 65–75ch (66ch observed). Mono data may run shorter; nothing runs longer.", "section": "typography" },
-      { "name": "The Mono-Is-Evidence Rule", "body": "JetBrains Mono is used only for text a machine would produce: versions, dates, diffs, addresses, prompts. Prose is never mono; data is never serif.", "section": "typography" },
-      { "name": "The Flat Ink Rule", "body": "Surfaces are flat ink. Never introduce shadow, glow, or glass; hierarchy comes from rules, spacing, and the gray ramp.", "section": "elevation" }
+      {
+        "name": "The Signed Diff Rule",
+        "body": "Pair removal and addition colors with visible minus and plus signs. Spell out “Allowed” or “Blocked” for the result.",
+        "section": "colors"
+      },
+      {
+        "name": "The Live Type Rule",
+        "body": "Keep titles, hints and action labels in HTML so they stay readable when the scene is still.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ground Rule",
+        "body": "Keep contact shadows under the sprites. Use color, outlines and spacing to separate controls and text.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "Do add new work as a release entry in src/content/site.ts — version, date, title, one prose paragraph, 2–3 diff lines, links.",
-      "Do keep every claim verifiable: a link, or a number from the audited source.",
-      "Do theme browser surfaces from the palette when introducing any new element.",
-      "Do run npm run detect before shipping; it is wired into npm run build."
+      "Do keep each plant operable with the keyboard and give it a label that reflects its current state.",
+      "Do pair the garden illustration with a static version at each aspect ratio.",
+      "Do preserve the same project order and contact links in plain view."
     ],
     "donts": [
-      "Don't add imagery, canvas, 3D, custom cursors, or hide the native cursor.",
-      "Don't animate anything beyond the diff-apply moment; hover transitions are color-only.",
-      "Don't use amber as fill, gradient, or body text.",
-      "Don't use em-dashes in rendered copy; middots and en-dashes are the system's separators.",
-      "Don't link private repositories; closed-source public products link the deployed product only."
+      "Don't hide the work behind a completed check.",
+      "Don't rely on color or motion alone to communicate a result.",
+      "Don't carry the scene's shadows into the project list."
     ]
   }
 }

@@ -8,73 +8,44 @@ web
 
 ## Users
 
-Primary: recruiters, founders, and senior engineers at AI companies (agent
-infrastructure, coding tools, developer infrastructure) who arrive at this site
-shortly after Dhruv submits an application. The site is the post-application
-verification step. Secondary: engineers and collaborators arriving from GitHub
-or X.
+Founders and engineers working on coding agents want to see how Dhruv thinks about reliability. Recruiters should be able to find the same project evidence and a way to get in touch in under two minutes. Some visitors arrive on small screens or laptops with graphics disabled.
 
 ## Product Purpose
 
-Personal portfolio of Dhruv Kelawala. Success = a reviewer confirms within two
-minutes that the AI pivot is real: production systems shipped, every claim
-verifiable via a link or an audited number, and the positioning understood:
-"production engineer who builds reliable systems around unreliable LLMs."
+Let a visitor experience a familiar engineering problem. Agents can generate a lot of code. Fixing a mistake once still leaves the next agent free to repeat it. Turn a correction into a check and see it keep catching mistakes while permitting good work.
 
 ## Positioning
 
-The career is presented as a versioned changelog: v1.0.0 the Argent/web3 era,
-v2.x production AI. No neighboring portfolio can truthfully copy this because
-the metaphor depends on the actual pivot history it documents.
+Dhruv is an AI gardener and a product engineer in London. He builds tools to catch the mistakes his agents keep making. Visitors can try those checks in the garden and see how he applies them in his work.
 
 ## Operating Context
 
-Active job search run from ../career-ops (~10 tailored applications/week to AI
-companies, London hybrid preferred, sponsorship needed for ~12 months). The
-site is expected to update as new releases ship; update cost must stay trivial.
+A visitor can try the garden, jump straight to the work or switch to a plain document. Keep the fast reading path complete and independent of the game state. The website is a static build with no account, live agent or backend.
 
 ## Capabilities and Constraints
 
-- Single-page site. React 19 + Vite + Tailwind v4.
-- Content facts come ONLY from ../career-ops/PROJECTS.md (August 2026 source
-  audit). Do-not-use (superseded/stale): "983 tests", "0 vs 4 baseline",
-  "12 ADRs". Use instead: 90/90 zero-fabrication vs 4/20 control, 32 ADRs.
-- Honesty rules: Forayy = "API live, mobile client in testing" (no adoption
-  claims); loopwatch = personal alpha; no repo links for private/internal work
-  (fluper-mario, forayy); Visaroy links to the live app only.
-- `npx impeccable detect` must report 0 findings at 1280x800 and 390x844; it is
-  a build gate, not a spot check.
+- React, TypeScript and Vite. Give project and contact text a server-rendered HTML fallback.
+- The garden uses original pixel art, WebGL2 and native HTML controls. A static scene must still support the interactions.
+- Maintain project descriptions and links in `src/content/site.ts`. Check public descriptions and owner-approved project evidence before publishing claims. Keep private work unlinked. Describe project maturity accurately.
+- The three plots rotate through twelve mistakes. Each planted rule protects against one mistake and adds flowers to the garden. Keep the rules in the visitor's browser.
+- The checks use illustrative inputs. Label examples and distinguish them from measured production results. Never run user-supplied code.
+- The commit snapshot uses public default branches. Refresh it explicitly and keep normal builds independent of GitHub.
+- Run the build, lint and browser checks before shipping. Keep the design detector clean at 1280×800 and 390×844.
 
 ## Brand Commitments
 
-- Voice: dry, terminal-flavored, concrete numbers over adjectives; one
-  personality line in the footer (9 tattoos, 1 needy cat).
-- Confirmed contact identity: dhruvrk2000@gmail.com,
-  linkedin.com/in/dhruvrk2000, github.com/dhruvkelawala,
-  x.com/dhruv_kelawala.
-- Direction confirmed by Dhruv 2026-08-14: Changelog concept (prototype
-  variant C), serif body typography, no 3D hero, no custom cursor, no global
-  cursor hiding, no GSAP.
-
-## Evidence on Hand
-
-- ../career-ops/PROJECTS.md — source-verified project facts (primary source)
-- ../career-ops/AI-PIVOT-STRATEGY.md — positioning and one-line narrative
-- ../career-ops/application-answer-voice.md — voice reference
-- src/prototype/NOTES.md — recorded verdict and final spec
-- No photos, testimonials, press, or customer quotes exist. Do not fabricate.
+- Personal, clear first-person copy. Use the work itself as evidence.
+- Credit Lauren Tan (@poteto) for the garden metaphor.
+- Dhruv’s confirmed public contacts are dhruvrk2000@gmail.com, github.com/dhruvkelawala, linkedin.com/in/dhruvrk2000 and x.com/dhruv_kelawala.
+- Keep the personal footer detail about nine tattoos and one needy cat.
 
 ## Product Principles
 
-1. Every claim is verifiable: a live link, a public repo, or an audited number.
-2. Content over decoration. The one animation (diffs applying) must encode
-   meaning, never ambient motion.
-3. The changelog is the narrative: version history renders the pivot story.
-4. Updates must be cheap: a new release entry is a data-file edit.
-5. Readable by engineers and non-engineers alike: serif prose carries the
-   story, mono carries the evidence.
+1. Show what changes on the next run.
+2. Keep all the evidence accessible without requiring a single pull.
+3. Preserve a distinction between a demonstration and a fact about a project.
+4. Keep the site deployable as static files and cheap to update.
 
 ## Accessibility & Inclusion
 
-WCAG AA enforced by the impeccable detector (contrast, text sizes, motion).
-`prefers-reduced-motion` disables the diff-apply animation.
+Use native links, buttons, dialogs and labelled controls. Honor reduced motion with the plain view and let visitors opt into a still garden. Sound starts off. Preserve keyboard navigation, visible focus, readable contrast, pause controls and explanations of changes in text.

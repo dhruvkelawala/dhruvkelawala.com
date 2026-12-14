@@ -1,0 +1,141 @@
+import { expect, test } from '@playwright/test'
+
+test('review a weed, catch a repeat, let valid work through and remember the rule', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Pull Phantom file' }).click()
+  const panel = page.getByRole('dialog')
+  await expect(panel).toContainText('changed.has(file)')
+  await panel.getByText('Plant rule').click()
+  await expect(panel.getByRole('status')).toContainText('Blocked')
+  await expect(panel).toContainText('garden.ts and soil.ts')
+  await panel.getByText('Run again').click()
+  await expect(panel.getByRole('status')).toContainText('Allowed')
+  await panel.getByText('Back to garden').click()
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Test rule for Phantom file' })).toBeVisible()
+  await page.getByRole('button', { name: /Garden log, 1/ }).click()
+  await panel.getByText('Reset planted rules').click()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Pull Phantom file' })).toBeVisible()
+})
+
+test('a fix without a rule regrows', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Pull Invented date' }).click()
+  await page.getByText('Fix once').click()
+  await expect(page.getByRole('button', { name: 'Invented date is regrowing' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Pull Invented date' })).toBeVisible({ timeout: 8500 })
+  await expect(page.getByRole('status')).toContainText('grew back')
+})
+
+test('all three plots work by keyboard, with a way back to the page', async ({ page }) => {
+  await page.goto('/')
+  for (const name of ['Phantom file', 'Invented date', 'False finish']) {
+    const weed = page.getByRole('button', { name: 'Pull ' + name })
+    await weed.focus()
+    await page.keyboard.press('Enter')
+    const plant = page.getByText('Plant rule')
+    await plant.focus()
+    await page.keyboard.press('Space')
+    await expect(page.getByRole('dialog').getByRole('status')).toContainText('Blocked')
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Test rule for ' + name })).toBeFocused()
+  }
+  await expect(page.getByRole('button', { name: /Garden log, 3/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Test rule for False finish' }).click()
+  await page.getByRole('link', { name: 'See old growth' }).click()
+  await expect(page).toHaveURL(/#history$/)
+  await expect(page.getByText('Argent X', { exact: true })).toBeInViewport()
+})
+
+test('work examples distinguish valid actions and the plain view preserves the evidence', async ({ page }) => {
+  await page.goto('/')
+  const work = page.locator('.bed li')
+  const content = await work.allTextContents()
+  expect(content).toHaveLength(17)
+  for (const bed of await page.locator('.bed').all()) {
+    await bed.locator('summary').click()
+    await expect(bed.getByRole('status')).toContainText('Blocked')
+    await bed.getByRole('combobox').selectOption('2')
+    await expect(bed.getByRole('status')).not.toContainText('Blocked')
+  }
+  await page.goto('/?view=plain')
+  await expect(page.locator('canvas')).toHaveCount(0)
+  expect(await work.allTextContents()).toEqual(content)
+  await expect(page.locator('.email')).toHaveAttribute('href', 'mailto:dhruvrk2000@gmail.com')
+  await expect(page.getByRole('link', { name: 'Visaroy' })).toHaveAttribute('href', 'https://visaroy.app')
+  await expect(page.getByRole('link', { name: 'Agent skills' })).toHaveAttribute('href', 'https://github.com/dhruvkelawala/skills')
+  await expect(page.getByRole('link', { name: 'While You Were Away' })).toHaveAttribute('href', 'https://github.com/wywa-dev/wywa')
+})
+
+test('reduced motion starts plain and opts into a still, playable garden', async ({ page, browserName }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await expect(page.locator('.plain')).toHaveCount(1)
+  await expect(page.locator('.view')).toBeVisible()
+  // WebKit on macOS uses Option-Tab for links by default.
+  await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
+  await expect(page.locator('.skip')).toBeFocused()
+  await expect(page.locator('.skip')).toHaveCSS('color', 'rgb(255, 252, 243)')
+  await page.getByRole('link', { name: 'Garden', exact: true }).click()
+  await expect(page.locator('canvas')).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Play animation' })).toBeVisible()
+  await page.getByRole('button', { name: 'Pull Invented date' }).click()
+  await expect(page.getByText('Plant rule')).toBeVisible()
+})
+
+test('all work and links still exist without scripts', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false })
+  await page.goto(baseURL!)
+  await expect(page.locator('.bed li')).toHaveCount(17)
+  await expect(page.locator('.email')).toBeVisible()
+  await page.close()
+})
+
+test('no WebGL or storage still permits play and explains the limitation', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { value: () => null })
+    Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('disabled') } })
+  })
+  await page.goto('/')
+  await expect(page.locator('canvas')).toBeHidden()
+  await page.getByRole('button', { name: 'Pull False finish' }).click()
+  await page.getByText('Plant rule').click()
+  await expect(page.getByRole('dialog')).toContainText('until you reload')
+})
+
+test('no overflow at small, tablet, laptop and wide widths', async ({ page }) => {
+  await page.goto('/')
+  for (const [width, height] of [[320,568],[390,844],[600,800],[768,1024],[1280,800],[1920,1080]]) {
+    await page.setViewportSize({ width, height })
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(width)
+    const buttons = await page.locator('.garden-bar > *').evaluateAll(elements => elements.map(e => e.getBoundingClientRect()))
+    expect(buttons[0].right).toBeLessThanOrEqual(buttons[1].left)
+    expect(buttons[1].right).toBeLessThanOrEqual(buttons[2].left)
+    const img = page.locator('picture img')
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0)
+  }
+})
+
+test('touch targets, cat, pause, sound and log at phone width', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ hasTouch: true, viewport: { width: 390, height: 844 } })
+  await page.goto(baseURL!)
+  await page.getByText('Pull a weed', { exact: true }).tap()
+  await expect(page.getByRole('dialog')).toContainText('Phantom file')
+  await page.getByRole('button', { name: 'Close', exact: true }).tap()
+  await page.getByRole('button', { name: 'Pet the cat' }).tap()
+  await expect(page.locator('.heart')).toBeVisible()
+  await page.getByRole('button', { name: 'Enable sound' }).tap()
+  await expect(page.getByRole('button', { name: 'Mute sound' })).toBeVisible()
+  await page.getByRole('button', { name: 'Pause animation' }).tap()
+  await expect(page.locator('canvas')).toBeHidden()
+  await page.getByRole('button', { name: /Garden log/ }).tap()
+  await page.getByText('What grows the grass?').tap()
+  await expect(page.getByText(/Blade height/)).toBeVisible()
+  await page.getByRole('dialog').getByRole('button', { name: /Phantom file/ }).tap()
+  await page.getByText('Plant rule').tap()
+  await expect(page.getByRole('dialog')).toContainText('Rule planted')
+  await page.close()
+})

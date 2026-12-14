@@ -1,73 +1,64 @@
-# React + TypeScript + Vite
+# Dhruv Kelawala · AI Gardener
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A portfolio set in a London allotment. Each of the twelve weeds represents a mistake a coding agent can make. Three grow at a time. Pull one and choose **Fix once** to see it return six seconds later, or **Plant rule** to keep it out of the garden. Run the check again to see which actions it allows.
 
-Currently, two official plugins are available:
+Every rule adds wildflowers. As the garden fills up, butterflies, a ladybird, a robin and a rabbit arrive. Open **Rules** to retry a check, inspect the growth data or reset your progress. **Next run** advances the simulation by hand, even when animations are paused.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Explore my work** goes straight to 17 projects. Each section includes a small experiment with the same actions used in the garden. `?view=plain` opens the reading view. Visitors who prefer reduced motion start there and can choose a still garden.
 
-## React Compiler
+## Run and check
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use a current Node release supported by Vite 7, such as Node 24.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run lint
+npm run build
+npx playwright install chromium webkit
+npm test
 ```
+
+The build renders the reading view into the HTML, bundles the interactive site and runs the design detector. The browser tests use a local preview of the built `dist/` directory. Rebuild after changing the app. Run `npx playwright install firefox` and `npm run test:all` to include Firefox. On macOS 27, Playwright’s Firefox may exit before creating a profile. The same test project can run in Linux with `npx playwright test --project=firefox`.
+
+To inspect a running build at both design sizes, run `npm run preview` and use the URL it prints.
+
+```sh
+npx impeccable detect http://localhost:4173 --viewport 1280x800
+npx impeccable detect http://localhost:4173 --viewport 390x844
+```
+
+## How the site works
+
+- `src/Portfolio.tsx` is shared by the rich view, plain view and static HTML generated in `vite.config.ts`. The rendering path for the static HTML must remain independent of browser APIs.
+- `src/garden/Garden.tsx` handles the reviews and the simulation clock. The clock stops during a review, while the garden is out of view and when the visitor pauses it.
+- `src/garden/ecosystem.ts` rotates four species through each plot. Planted species drop out of the rotation. The browser saves their IDs under `dk-garden-v2` and can read the original three plot numbers. Without browser storage, rules last until reload.
+- `src/garden/checks.ts` supplies twelve checks with example inputs for both the garden and the work sections. These examples illustrate engineering choices. They do not describe incidents in the listed projects.
+- `src/garden/render.ts` and `meadow.frag.glsl` animate a small, nearest-neighbour WebGL2 surface. The canvas stops drawing offscreen, when hidden or on pause. The picture beneath it remains available on context loss or slow rendering. Controls and project text are HTML.
+- The artwork is original. The garden metaphor is credited to [Lauren Tan’s posts](https://x.com/poteto/status/2090546476464451907) on [agent-generated code](https://x.com/poteto/status/2078527882499150286).
+
+## Update content
+
+Edit `src/content/site.ts`. The December 2026 refresh used the project READMEs, the public repository listings and the previous portfolio’s historical details. In particular, trunkr is in development, ghoops is an early personal release, and the figures from the old FluperMario evaluation are omitted. Keep internal tooling unlinked. Use the public app for Visaroy.
+
+Run `npm run snapshot` to refresh `src/garden/snapshot.json`. This uses public commits to each repository's default branch over the preceding 91 days through midnight UTC. The logarithm of the commit count sets the height of the grass in that repository's third of the meadow. The script only writes after all three requests succeed. Builds and visits do not contact GitHub.
+
+## Redraw the art
+
+The PNGs in `public/garden/` ship with the site. To edit the scenery or characters, use Python 3 with Pillow and run the following from the repository root.
+
+```sh
+python3 art/landscape.py
+python3 art/sprites.py
+python3 art/ecology.py
+python3 art/islands.py
+```
+
+The scenes have separate wide, tablet and portrait compositions. Islands reuse the orchard, glasshouse and character drawings. All fonts are bundled locally through Fontsource.
+
+## Hosting
+
+The output in `dist/` is a static website for a domain root. No server functions, API keys or accounts are required.

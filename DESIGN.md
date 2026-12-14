@@ -1,223 +1,332 @@
 ---
-name: dhruvkelawala.com
-description: A career rendered as its own release notes — the changelog is the résumé
+name: "dhruvkelawala.com"
+description: "A playable pixel garden and a plain reading view for Dhruv Kelawala’s engineering work."
 colors:
-  ink: "#101214"
-  paper: "#e6e8e7"
-  mist: "#c3c9c6"
-  dim: "#9aa3a0"
-  faint: "#878f8b"
-  hairline: "#2a2f33"
-  signal-amber: "#e8a33d"
-  diff-added: "#7ee2a8"
-  diff-removed: "#ff9d9d"
+  ink: "#0b3031"
+  leaf: "#cbef73"
+  ink-hover: "#215951"
+  sky: "#87d6f6"
+  title-ink: "#0c3835"
+  title-edge: "#fff6ca"
+  ground-shadow: "#254f32"
+  water: "#69eef7"
+  birds: "#327481"
+  soil: "#734331"
+  soil-light: "#b2663d"
+  soil-mid: "#854731"
+  soil-dark: "#543a33"
+  diff-removed: "#982a25"
+  diff-added: "#08603b"
+  verdict: "#125833"
+  selection: "#f8d370"
+  earth: "#0c3334"
+  paper: "#fff9e8"
+  secondary: "#c8ddd0"
+  line: "#396061"
+  scrollbar: "#5b907d"
+  backdrop: "rgb(7 34 38 / 55%)"
+  close-hover: "#f1e6c8"
+  sheet-note: "#3e5550"
+  sheet-line: "#cad2b4"
+  diff-paper: "#f1eedb"
+  plain-earth: "#fffcf3"
+  plain-paper: "#103634"
+  plain-leaf: "#18654d"
+  plain-line: "#ccd9cb"
+  plain-secondary: "#294840"
 typography:
   display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(44px, 6vw, 76px)"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "-0.02em"
+    fontFamily: "Jersey 10, sans-serif"
+    fontSize: "min(14.6vw, 22svh, 15rem)"
+    fontWeight: 400
+    lineHeight: 0.91
+    letterSpacing: "-.012em"
   headline:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "26px"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.01em"
-  body:
-    fontFamily: "Spectral, Georgia, serif"
-    fontSize: "17px"
+    fontFamily: "Jersey 10, sans-serif"
+    fontSize: "clamp(3rem, 6vw, 5rem)"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 0.9
+  sheet-heading:
+    fontFamily: "Jersey 10, sans-serif"
+    fontSize: "clamp(2rem, 6vw, 3rem)"
+    fontWeight: 400
+    lineHeight: 0.9
   thesis:
-    fontFamily: "Spectral, Georgia, serif"
-    fontSize: "19px"
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "clamp(1.125rem, min(2vw, 3.2svh), 1.875rem)"
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: "-.024em"
+  brand:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "clamp(1.125rem, 1.65vw, 1.5rem)"
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: "-.035em"
+  contact:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "clamp(1.125rem, 3vw, 2rem)"
+    fontWeight: 700
+    lineHeight: 1.5
+    letterSpacing: "-.025em"
+  lead:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "clamp(1.125rem, 1.8vw, 1.375rem)"
     fontWeight: 500
-    lineHeight: 1.6
+    lineHeight: 1.45
+  title:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 750
+    lineHeight: 1.5
+    letterSpacing: "-.025em"
+  project:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 500
+    lineHeight: 1.55
+  sheet:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 500
+    lineHeight: 1.5
+  action:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 750
+    lineHeight: 1.5
+  body:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.5
+  button:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 750
+    lineHeight: 1.5
+  work-link:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 750
+    lineHeight: 1.5
   label:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: ".9375rem"
+    fontWeight: 700
+    lineHeight: 1.5
+  note:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: ".9375rem"
+    fontWeight: 500
+    lineHeight: 1.5
+  code:
     fontFamily: "JetBrains Mono, monospace"
-    fontSize: "13px"
+    fontSize: ".875rem"
     fontWeight: 400
-    lineHeight: 1.9
-    fontFeature: "tnum"
+    lineHeight: 1.65
+  plain-display:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "clamp(3rem, 7vw, 5rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-.04em"
+  plain-headline:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "clamp(2rem, 3vw, 2.5rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-.04em"
+  plain-lead:
+    fontFamily: "Spectral, serif"
+    fontSize: "1.375rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  plain-title:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 750
+    lineHeight: 1.5
+    letterSpacing: "-.025em"
+  plain-project:
+    fontFamily: "Figtree Variable, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.55
 rounded:
-  none: "0px"
+  inset: "8px"
+  control: "10px"
+  dialog: "16px"
+  sprite-shadow: "50%"
 spacing:
-  release-block: "28px 0"
-  rail-gap: "28px"
-  container-gutter: "24px"
+  gutter: "clamp(20px, 5vw, 96px)"
+  small-gutter: "13px"
+  project-gap: "24px"
+  plain-project-gap: "16px"
+  section-padding: "clamp(52px, 8vw, 108px) 0"
+  sheet-padding: "clamp(19px, 4vw, 30px)"
+  action-gap: "20px"
 components:
-  link:
+  view-switch:
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    padding: "0 16px"
+  view-switch-hover:
+    backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
+  work-link:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.work-link}"
+    rounded: "{rounded.control}"
+    padding: "0 22px"
+  work-link-hover:
+    backgroundColor: "{colors.leaf}"
+  log-trigger:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    padding: "0 16px"
+  log-trigger-hover:
+    textColor: "{colors.leaf}"
+  hint:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.inset}"
+    padding: "6px 14px"
+    typography: "{typography.button}"
+  dialog:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.dialog}"
+    typography: "{typography.sheet}"
+    width: "min(calc(100% - 28px), 480px)"
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.control}"
+    typography: "{typography.action}"
+    padding: "0 18px"
+  button-primary-hover:
+    backgroundColor: "{colors.ink-hover}"
+  button-secondary:
+    textColor: "{colors.ink}"
+    typography: "{typography.action}"
     padding: "0"
-  link-hover:
-    textColor: "{colors.signal-amber}"
-  diff-line-added:
-    textColor: "{colors.diff-added}"
-  diff-line-removed:
+  diff:
+    backgroundColor: "{colors.diff-paper}"
+    typography: "{typography.code}"
+    rounded: "{rounded.inset}"
+    padding: "14px"
+  diff-removed:
     textColor: "{colors.diff-removed}"
+  diff-added:
+    textColor: "{colors.diff-added}"
+  trial-select:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.inset}"
+    padding: "9px"
+    typography: "{typography.body}"
+    width: "100%"
+  work-nav:
+    backgroundColor: "{colors.earth}"
+    textColor: "{colors.paper}"
+  project-link:
+    textColor: "{colors.leaf}"
+    typography: "{typography.title}"
+  plain-project-link:
+    textColor: "{colors.plain-leaf}"
+    typography: "{typography.plain-title}"
 ---
 
 # Design System: dhruvkelawala.com
 
 ## Overview
 
-**Creative North Star: "The Release Notes"**
+**Creative North Star: "The London Allotment"**
 
-The site is a career rendered as its own version history. Every visual decision
-serves the conceit that a working engineer's record is a changelog: version
-numbers, dated releases, and diff lines carry the evidence; prose explains it.
-The interface recedes; the artifact leads.
+Apple trees frame a London skyline. A gardener in a straw hat waters the grass. Each weed has its own face and a mistake to explain. Pulling one opens a small code review. A planted rule leaves flowers in the meadow and keeps that weed from returning.
 
-Two textures do all the work: serif prose (the human explaining the work) and
-monospace data (the machine's record of it). Archivo display type names things
-once, big, and then gets out of the way. There is no imagery, no canvas, no
-ornament — density of verifiable fact is the decoration.
-
-Confirmed anti-reference: the dark portfolio default of 3D hero, cards, glow,
-custom cursor, and scroll-reveal opacity gates. All absent by decision.
+Keep the scenery rich and the reading surfaces quiet. Below the grass, illustrations introduce sections of work on deep green. Plain view brings the same project list and contact details onto ivory paper, with a short serif introduction.
 
 **Key Characteristics:**
-- Flat ink ground; hairline rules are the only depth
-- One signal color (amber), spent only on meaning
-- Serif prose at reading measure; mono for anything the machine would say
-- One authored motion: diffs applying themselves
-- Updates are data edits — one release entry in `src/content/site.ts`
+- Crisp pixel art with live HTML labels and controls
+- Dark green lettering against summer sky or cream paper
+- A visible change of plant and a written result for each check
+- Ruled project lists with a common reading order across views
 
 ## Colors
 
-An ink ground with one amber signal and two semantic diff colors; everything
-else is a gray ramp for text hierarchy.
-
 ### Primary
-- **Signal Amber** (#e8a33d): version numbers, the shell prompt `$`, the one
-  emphasized phrase in the thesis, focus rings, selection background, the
-  caret. Never a fill, never a border, never body text.
+
+Garden Ink carries text on sky and paper, and fills the log and primary actions. Pine marks a hovered primary action. Young Leaf singles out links, trial results and hover states on Deep Earth. Plain view uses the darker Ivy for the same emphasis on Ivory.
 
 ### Secondary
-- **Diff Added** (#7ee2a8): only inside `+` diff lines.
-- **Diff Removed** (#ff9d9d): only inside `−` diff lines.
+
+- **Scenery** uses Summer Sky behind the landscape, Fir with a Warm Chalk edge on the title, Distant Teal for birds and bright cyan water drops. Grass Shadow grounds the sprites. Four browns give the scattered soil its highlights and shade.
+- **Review** uses Brick for removal and Holly for addition on Parchment. Forest carries the written verdict. Buttercup marks selected text in both views.
+
+**The Signed Diff Rule.** Pair removal and addition colors with visible minus and plus signs. Spell out “Allowed” or “Blocked” for the result.
 
 ### Neutral
-- **Ink** (#101214): the page ground; also selection text color.
-- **Paper** (#e6e8e7): headings, link text, bold prose emphasis.
-- **Mist** (#c3c9c6): body prose, secondary UI text.
-- **Dim** (#9aa3a0): metadata, dates, rail text.
-- **Faint** (#878f8b): the footer line only.
-- **Hairline** (#2a2f33): 1px rules between releases and sections; link
-  underlines at rest.
 
-### Named Rules
-**The Signal Budget Rule.** Amber appears only where it marks meaning: a
-version, a prompt, an emphasis, a focus, a selection. If amber decorates, it
-was spent wrong.
-
-**The Evidence Rule.** Diff green and red exist only inside diff lines. They
-encode `+`/`−` semantics; they are never status colors, chart colors, or
-accents.
+Cream Paper carries headings on Deep Earth and forms the surface of a dialog. Pale Sage softens project descriptions. Spruce Line separates rows. The dialog pairs Deep Sage notes with Sage Line dividers, a Sand close-button hover and an Evening Shade backdrop. Plain view sets Evergreen headings and Olive Ink descriptions over Ivory with Silver Sage rules.
 
 ## Typography
 
-**Display Font:** Archivo (system-ui fallback)
-**Body Font:** Spectral (Georgia fallback)
-**Label/Mono Font:** JetBrains Mono (monospace fallback)
+Jersey 10 gives the garden title, section headings and dialog titles their pixel contours. Figtree Variable keeps controls and paragraphs readable at small sizes. JetBrains Mono marks code. Spectral introduces the person in plain view.
 
-**Character:** Documents and data. Spectral reads as the human voice explaining
-the work; JetBrains Mono is reserved for anything the machine would emit —
-versions, dates, diffs, emails, metadata — always with tabular numerals.
-Archivo speaks only to name things: one masthead, release titles.
+- **Display** scales with the sky. The title uses a tight line height (0.91) and switches to viewport width (20vw) in portrait. The supporting line wraps within 28ch there.
+- **Headings** step down from section to sheet. In plain view, tightly spaced Figtree (800) takes both page and section headings.
+- **Project rows** pair a strong name (750) with a quieter description (500). Plain view reduces both sizes and closes up the gap.
+- **Details** use Figtree for notes, labels and counts. The log count uses tabular figures. Code lines wrap anywhere and keep a generous line height (1.65).
 
-### Hierarchy
-- **Display** (700, clamp(44px, 6vw, 76px), line 1): the masthead name, once
-  per page.
-- **Headline** (600, 26px, line 1.2): release titles.
-- **Body** (400, 17px, line 1.7): release prose, measure capped at 66ch.
-- **Thesis** (500, 19px, line 1.6): the single masthead thesis line, ≤46ch.
-- **Label** (400, 13px, line 1.9): mono data — versions, diffs, links rows;
-  rail runs at 12.5px/2.
-
-### Named Rules
-**The Measure Rule.** Serif prose wraps at 65–75ch (66ch observed). Mono data
-may run shorter; nothing runs longer.
-
-**The Mono-Is-Evidence Rule.** JetBrains Mono is used only for text a machine
-would produce: versions, dates, diffs, addresses, prompts. Prose is never
-mono; data is never serif.
+**The Live Type Rule.** Keep titles, hints and action labels in HTML so they stay readable when the scene is still.
 
 ## Layout
 
-One container (max-width 1060px, 24px gutters). Desktop (≥1024px): a 260px
-sticky monospace rail (name, contact, links, current version) beside a
-single main column. Below that: the rail un-sticks and stacks above the main
-column as a header block. Spacing rhythm is release-block based: 28px
-vertical padding per release, hairline rules between; sections separate by
-64px, not by boxes.
+The garden fills at least one small viewport height with a floor of 620px, or 560px on short phones. Match the scenery and the sprite positions to the aspect ratio. Switch from meadow to hill at 7:5 and to the portrait plot at 4:5. The log and settings flank the work link. At 650px and below, tighten the controls and keep the count visible.
+
+The work, contact section and plain introduction share a centered column (1060px maximum). A sticky index sits above each two-column section. The introduction takes 38%, the gap 7%, and the projects the rest. At 720px and below the introduction stacks above the list. It also stops sticking in short windows. Section introductions and contact copy have a 45ch measure. The serif introduction has 54ch.
 
 ## Elevation & Depth
 
-No shadows exist anywhere in the system. Depth is conveyed by hairline rules
-(1px #2a2f33) and the text-color ramp alone. The scrollbar, selection, caret,
-and focus ring are themed from the palette (amber on ink) — the browser
-surfaces carry the design.
+The moving sky and river trail the foreground as the page scrolls. Flat ovals anchor the sprites to the grass. The garden title has a thin chalk edge. The loose pixels of soil move with the pull. Dialogs sit above a translucent backdrop with a solid ink border. Rows and controls stay flat.
 
-### Named Rules
-**The Flat Ink Rule.** Surfaces are flat ink. Never introduce shadow, glow, or
-glass; hierarchy comes from rules, spacing, and the gray ramp.
+**The Ground Rule.** Keep contact shadows under the sprites. Use color, outlines and spacing to separate controls and text.
 
 ## Shapes
 
-Everything is rectangular; corner radius is 0 across the system. The only
-strokes are 1px hairlines and link underlines (offset 2–3px, decoration color
-hairline, amber on hover).
+Pixel steps define the art. Controls have rounded corners (10px), smaller insets and hints use tighter corners (8px) and dialogs have the widest curve (16px). A pointed tail connects a hint to a plant. Fine horizontal rules (1px) separate projects and log entries.
 
 ## Components
 
-### Links (the only interactive primitive)
-- **Shape:** inline text, underline offset 2–3px, decoration #2a2f33 at rest
-- **Default:** text Paper (rail/contact links) or inherit (prose links),
-  never amber at rest
-- **Hover / Focus:** text and decoration shift to Signal Amber
-  (transition-colors ~150ms); focus-visible adds a 2px amber outline at 3px
-  offset
+### Garden controls
 
-### Release Entry (signature)
-A dated block: version + date (mono, amber version / dim date), Archivo title,
-serif prose at 66ch, a diff block, then an optional mono "on github:" link
-row. Anchored by version id (`#v2.2.0`) for deep links; 28px block padding,
-hairline top rule.
+Three plots each hold one of four species. Each plot is a square button at least 48px across. Hover or keyboard focus lifts the plant and shows its hint. A single fix leaves a seed until the weed returns. Planting a rule replaces the weed with a bloom. Another species can take that spot while the new flowers stay in the meadow. The log keeps every planted rule available for replay.
 
-### Diff Block (signature)
-Monospace 13px/1.9, tabular numerals, `+`/`−` prefixed lines in Diff Added /
-Diff Removed. One authored animation: when the block enters the viewport its
-lines apply themselves once (translateY 8px + fade, 450ms,
-cubic-bezier(0.16, 1, 0.3, 1), 90ms stagger); fully disabled under
-`prefers-reduced-motion`. Lines are visible by default — the animation is a
-bonus pass, never a gate.
+Keep movement in discrete steps. Pulling takes 340ms, flowers open in 480ms and new weeds sprout over two seconds. Pause leaves a still scene with a "Next run" button. Reduced motion opens plain view by default and starts an explicitly chosen garden still. Sound starts off.
 
-### Rail
-Sticky (desktop) monospace column at 12.5px/2, tabular numerals: identity,
-location, email, links, `current: v2.2.0` (anchors to the newest release).
+### Navigation
+
+The outlined view switch reverses to a dark fill on hover. The cream work link turns leaf green. Work links and the return arrow share a sticky row. In project lists, a linked title gets leaf color and a diagonal arrow. Unlinked titles keep the heading color. Hover underlines linked titles.
+
+### Dialog and checks
+
+Use a native dialog with a close button, an inset diff and a short explanation. Use a filled button for “Plant rule” and “Back to garden”. Secondary actions underline on hover. The example selector in the work section sits inside a disclosure and places both outcomes below the field.
+
+### Keyboard focus
+
+Give links and buttons a visible current-color outline (3px with a 4px offset). The example selector uses Young Leaf against Deep Earth. Keep the skip link available before the header.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** add new work as a release entry in `src/content/site.ts` — version,
-  date, title, one prose paragraph, 2–3 diff lines, links. Nothing else
-  changes.
-- **Do** keep every claim verifiable: a link, or a number from the audited
-  source (`../career-ops/PROJECTS.md`).
-- **Do** theme browser surfaces (selection, caret, scrollbar, focus) from the
-  palette when introducing any new element.
-- **Do** run `npm run detect` (impeccable, 0 findings at 1280×800 and
-  390×844) before shipping; it is wired into `npm run build`.
-
-### Don't:
-- **Don't** add imagery, canvas, 3D, custom cursors, or hide the native
-  cursor; these are the explicitly rejected previous world.
-- **Don't** animate anything beyond the diff-apply moment; hover transitions
-  are color-only.
-- **Don't** use amber as fill, gradient, or body text — see the Signal Budget.
-- **Don't** use em-dashes in rendered copy; middots and en-dashes are the
-  system's separators.
-- **Don't** link private repositories; closed-source public products link the
-  deployed product only (product truth from PRODUCT.md).
+- **Do** keep each plant operable with the keyboard and give it a label that reflects its current state.
+- **Do** pair the garden illustration with a static version at each aspect ratio.
+- **Do** preserve the same project order and contact links in plain view.
+- **Don't** hide the work behind a completed check.
+- **Don't** rely on color or motion alone to communicate a result.
+- **Don't** carry the scene's shadows into the project list.

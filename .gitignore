@@ -26,3 +26,9 @@ dist-ssr
 
 # impeccable session artifacts
 .impeccable/review/
+.impeccable/questions/
+
+# Local art generation and browser tests
+__pycache__/
+test-results/
+playwright-report/

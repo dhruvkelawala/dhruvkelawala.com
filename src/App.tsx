@@ -1,23 +1,17 @@
-import Contact from './components/Contact'
-import Footer from './components/Footer'
-import Masthead from './components/Masthead'
-import Rail from './components/Rail'
-import ReleaseEntry from './components/Release'
-import { releases } from './content/site'
+import { useSyncExternalStore } from 'react'
+import Garden from './garden/Garden'
+import Portfolio from './Portfolio'
+
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const mode = new URLSearchParams(location.search).get('view')
+
+function subscribe(change: () => void) {
+  motion.addEventListener('change', change)
+  return () => motion.removeEventListener('change', change)
+}
 
 export default function App() {
-  return (
-    <div className="mx-auto grid max-w-[1060px] grid-cols-1 gap-9 px-6 py-14 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
-      <Rail />
-      <main>
-        <Masthead />
-        <h2 className="m-0 font-display text-sm font-semibold text-dim">Releases</h2>
-        {releases.map((release) => (
-          <ReleaseEntry key={release.ver} release={release} />
-        ))}
-        <Contact />
-        <Footer />
-      </main>
-    </div>
-  )
+  const reduced = useSyncExternalStore(subscribe, () => motion.matches)
+  const plain = mode === 'plain' || (mode !== 'garden' && reduced)
+  return <Portfolio garden={plain ? null : <Garden key={String(reduced)} reduced={reduced} />} />
 }
