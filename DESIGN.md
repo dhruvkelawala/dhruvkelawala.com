@@ -290,7 +290,7 @@ Jersey 10 gives the garden title, section headings and dialog titles their pixel
 
 The garden fills at least one small viewport height with a floor of 620px, or 560px on short phones. Match the scenery and the sprite positions to the aspect ratio. Switch from meadow to hill at 7:5 and to the portrait plot at 4:5. The log and settings flank the work link. At 650px and below, tighten the controls and keep the count visible.
 
-The work, contact section and plain introduction share a centered column (1060px maximum). A sticky index sits above each two-column section. The introduction takes 38%, the gap 7%, and the projects the rest. At 720px and below the introduction stacks above the list. It also stops sticking in short windows. Section introductions and contact copy have a 45ch measure. The serif introduction has 54ch.
+The work, contact section and plain introduction share a centered column (1060px maximum). A sticky index underlines the current section. The introduction takes 38%, the gap 7%, and the projects the rest. Both columns scroll together. Each illustration fades out in the last 50px before it reaches the index. At 720px and below the introduction stacks above the list. Section introductions and contact copy have a 45ch measure. The serif introduction has 54ch.
 
 ## Elevation & Depth
 

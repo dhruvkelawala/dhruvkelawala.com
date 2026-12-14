@@ -1,8 +1,37 @@
 /** @jsxRuntime automatic */
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { beds, email, introduction, socials } from './content/site'
 import Trial from './garden/Trial'
 import Icon from './Icons'
+
+function WorkNav() {
+  const [current, setCurrent] = useState('')
+  useEffect(() => {
+    const sections = beds.map(({ id }) => document.getElementById(id)!).reverse()
+    function update() {
+      // On a tall screen the last section can run out of room to reach the top.
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+      const readingLine = window.innerHeight * .36
+      const active = atEnd ? sections[0] : sections.find(section => section.getBoundingClientRect().top <= readingLine)
+      setCurrent(active?.id ?? '')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+  return (
+    <nav aria-label="Work">
+      {beds.map(({ id, title }) => (
+        <a key={id} href={'#' + id} aria-current={current === id ? 'location' : undefined}>{title}</a>
+      ))}
+      <a href="#top" aria-label="Back to top"><Icon name="back" /></a>
+    </nav>
+  )
+}
 
 export default function Portfolio({ garden, offline }: { garden?: ReactNode, offline?: boolean }) {
   const plain = !garden
@@ -29,10 +58,7 @@ export default function Portfolio({ garden, offline }: { garden?: ReactNode, off
           </section>
         ) : garden}
         <div id="work" tabIndex={-1}>
-          <nav aria-label="Work">
-            {beds.map(({ id, title }) => <a key={id} href={'#' + id}>{title}</a>)}
-            <a href="#top" aria-label="Back to top"><Icon name="back" /></a>
-          </nav>
+          <WorkNav />
           {beds.map(({ id, title, intro, projects }, index) => (
             <section key={id} id={id} className="bed">
               <div className="bed-intro">

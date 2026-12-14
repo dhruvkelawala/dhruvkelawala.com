@@ -64,7 +64,7 @@ header nav a:hover, footer nav a:hover, .credits a, .fine a, .related a { text-d
 .view img { width: 22px }
 header nav .view:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); text-decoration: none }
 #work, #contact > div, .plain-intro { width: min(1060px, 100% - 2 * var(--gutter)); margin: auto }
-#work { padding: 44px 0 0; outline: none }
+#work { --nav-height: 69px; padding: 44px 0 0; outline: none }
 #work nav {
   position: sticky;
   top: 0;
@@ -75,7 +75,23 @@ header nav .view:hover { background: var(--ink); border-color: var(--ink); color
   font-weight: 700;
   gap: clamp(18px, 4vw, 48px);
 }
-#work nav a { min-height: 68px }
+#work nav a { position: relative; min-height: calc(var(--nav-height) - 1px) }
+#work nav a[aria-current] { color: var(--leaf) }
+#work nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: currentColor;
+}
+#work nav::after {
+  content: "";
+  position: absolute;
+  inset: calc(100% + 1px) 0 auto;
+  height: 18px;
+  background: linear-gradient(var(--earth), transparent);
+  pointer-events: none;
+}
 #work nav a:last-child { margin-left: auto; min-width: 36px; justify-content: center }
 #work a:hover, footer a:hover { color: var(--leaf) }
 .bed {
@@ -85,10 +101,19 @@ header nav .view:hover { background: var(--ink); border-color: var(--ink); color
   align-items: start;
   padding: clamp(52px, 8vw, 108px) 0;
   border-bottom: 1px solid var(--line);
-  scroll-margin-top: 56px;
+  scroll-margin-top: var(--nav-height);
 }
-.bed-intro { position: sticky; top: 112px }
+.bed :is(a, summary, button, select) { scroll-margin-top: calc(var(--nav-height) + 24px) }
 .bed-intro img { height: 168px; margin: 0 0 22px -15px }
+/* Let the whole island fade out before the pinned index cuts into it. */
+@supports (animation-timeline: view()) and (animation-range: exit -140px exit -70px) {
+  .bed-intro img {
+    animation: clear-index linear both;
+    animation-timeline: view(block);
+    animation-range: exit calc(-1 * var(--nav-height) - 50px) exit calc(-1 * var(--nav-height));
+  }
+}
+@keyframes clear-index { from { opacity: 1 } to { opacity: 0 } }
 .bed-intro p, footer p { max-width: 45ch; font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.45; margin-top: 18px }
 .bed li + li { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 24px }
 .bed h3 { font-size: 1.375rem; font-weight: 750; letter-spacing: -.025em }
@@ -129,12 +154,11 @@ footer nav a { gap: 3px }
   .brand { gap: 6px }
   .brand img { width: 26px }
   .view { min-height: 40px; padding: 0 11px; font-size: .9375rem; gap: 6px }
-  .bed { display: block; scroll-margin-top: 40px }
-  .bed-intro { position: static; margin-bottom: 36px }
+  .bed { display: block }
+  .bed-intro { margin-bottom: 36px }
   .bed-intro img { height: 88px; margin-bottom: 14px }
-  #work { padding-top: 18px }
+  #work { --nav-height: 59px; padding-top: 18px }
   #work nav { font-size: .9375rem; gap: 16px }
-  #work nav a { min-height: 58px }
   .credits { gap: 8px }
 }
 @media (max-width: 560px) {
@@ -145,9 +169,6 @@ footer nav a { gap: 3px }
   :root { --gutter: 13px }
   .brand { font-size: 1rem }
   #work nav { font-size: .875rem; gap: 10px }
-}
-@media (max-height: 600px) {
-  .bed-intro { position: static }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }

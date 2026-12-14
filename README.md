@@ -34,6 +34,7 @@ npx impeccable detect http://localhost:4173 --viewport 390x844
 ## How the site works
 
 - `src/Portfolio.tsx` is shared by the rich view, plain view and static HTML generated in `vite.config.ts`. The rendering path for the static HTML must remain independent of browser APIs.
+- The work index marks the current section as both columns scroll together. In the interactive view, `src/wheel.ts` eases large vertical wheel movements on devices with a fine pointer. Touch, keyboard, plain view and reduced motion use native scrolling.
 - `src/garden/Garden.tsx` handles the reviews and the simulation clock. The clock stops during a review, while the garden is out of view and when the visitor pauses it.
 - `src/garden/ecosystem.ts` rotates four species through each plot. Planted species drop out of the rotation. The browser saves their IDs under `dk-garden-v2` and can read the original three plot numbers. Without browser storage, rules last until reload.
 - `src/garden/checks.ts` supplies twelve checks with example inputs for both the garden and the work sections. These examples illustrate engineering choices. They do not describe incidents in the listed projects.
