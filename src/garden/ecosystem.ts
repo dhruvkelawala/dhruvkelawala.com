@@ -1,7 +1,12 @@
-import { checks, plots, type Check } from './checks'
+import { checks, type Check } from './checks'
+import { stories, type Story } from './stories'
+
+export type Weed = Check | Story
+export const weeds: Weed[] = [...stories, ...checks]
+export const plots = [0, 1, 2].map(bed => weeds.filter(weed => weed.bed === bed))
 
 export type Plot = {
-  check: Check
+  check: Weed
   phase: 'weed' | 'seed' | 'bloom' | 'sprout'
   seconds: number
 }
@@ -21,7 +26,7 @@ export const visitors = [
   { at: 5, sprite: 'robin', arrival: 'A robin has landed on the fence.' },
   { at: 8, sprite: 'bluebell', butterfly: true, style: 'blue', arrival: 'A blue butterfly has joined the monarch.' },
   { at: 10, sprite: 'rabbit', arrival: 'A rabbit has turned up by the apple tree.' },
-  { at: checks.length, sprite: 'monarch', butterfly: true, style: 'last', arrival: 'Your garden is in full bloom.' },
+  { at: weeds.length, sprite: 'monarch', butterfly: true, style: 'last', arrival: 'Your garden is in full bloom.' },
 ]
 
 export function readRules(): string[] {
@@ -32,7 +37,7 @@ export function readRules(): string[] {
     // The original garden stored the three plot numbers. Species IDs stay
     // stable if either the art or the presentation order changes.
     const keys = saved === null ? ids.filter(Number.isInteger).map(i => legacyIds[i]) : ids
-    return checks.filter(c => keys.includes(c.id)).map(c => c.id)
+    return weeds.filter(c => keys.includes(c.id)).map(c => c.id)
   } catch {
     return []
   }
@@ -41,13 +46,14 @@ export function readRules(): string[] {
 export function startGarden(rules: string[]): GardenState {
   const beds = plots.map((species, i): Plot => {
     const protectedPlant = species.find(c => rules.includes(c.id))
-    if (protectedPlant) return { check: protectedPlant, phase: 'bloom', seconds: 4 }
+    // Returning players with only older checks get the new opening scenes too.
+    if (protectedPlant && 'agent' in protectedPlant) return { check: protectedPlant, phase: 'bloom', seconds: 4 }
     return { check: species[0], phase: 'weed', seconds: 16 + i * 8 }
   })
   return { rules, beds, notice: '' }
 }
 
-function nextSpecies(check: Check, rules: string[]) {
+function nextSpecies(check: Weed, rules: string[]) {
   const species = plots[check.bed]
   const start = species.indexOf(check)
   for (let offset = 1; offset < species.length; offset++) {
@@ -60,13 +66,20 @@ export function hasNextRun(garden: GardenState) {
   return garden.beds.some(({ check, phase }) => phase === 'seed' || phase === 'sprout' || nextSpecies(check, garden.rules))
 }
 
-export function tend(garden: GardenState, check: Check, permanent: boolean): GardenState {
+export function tend(garden: GardenState, check: Weed, permanent: boolean): GardenState {
   const rules = permanent ? [...new Set([...garden.rules, check.id])] : garden.rules
   const beds = [...garden.beds]
   beds[check.bed] = permanent
     ? { check, phase: 'bloom', seconds: 4 }
     : { check, phase: 'seed', seconds: 6 }
   return { rules, beds, notice: '' }
+}
+
+// Retry just this scene without advancing the other beds.
+export function retry(garden: GardenState, story: Story): GardenState {
+  const beds = [...garden.beds]
+  beds[story.bed] = { check: story, phase: 'weed', seconds: 24 }
+  return { ...garden, beds }
 }
 
 // Each bed runs its own small simulation. A one-off fix always gets the

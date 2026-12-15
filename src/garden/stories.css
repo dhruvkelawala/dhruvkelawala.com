@@ -1,0 +1,214 @@
+.story-link { display: flex }
+dialog.story-dialog {
+  width: min(726px, 100% - 20px);
+  max-height: calc(100svh - 24px);
+  background: var(--ink);
+  color: var(--paper);
+}
+.story-sheet .close {
+  position: sticky;
+  float: right;
+  top: 6px;
+  margin: 6px 6px -50px 0;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid;
+  border-radius: 10px;
+  z-index: 1;
+}
+.story-sheet .close:hover { background: var(--leaf) }
+.story-panel {
+  container-type: inline-size;
+  line-height: 1.38;
+  font-weight: 550;
+}
+.story-panel :focus-visible { outline: 3px solid #f8d370; outline-offset: 3px }
+.story-stage {
+  --pixel: .35cqw;
+  position: relative;
+  height: clamp(326px, 56cqw, 410px);
+  color: var(--ink);
+  background: #87d6f6 url('/garden/meadow.png') center / 100% 100%;
+  image-rendering: pixelated;
+  overflow: hidden;
+  text-align: center;
+  padding: 2.5cqw 8px 0;
+}
+.story-stage h2 {
+  font-size: clamp(2rem, 10cqw, 5rem);
+  color: #0c3835;
+  text-shadow: 0 2px #fff6ca;
+  letter-spacing: -.012em;
+  padding-inline: 38px;
+}
+.story-stage .request {
+  font-size: clamp(16px, 2.9cqw, 22px);
+  line-height: 1.13;
+  max-width: 92%;
+  margin: 7px auto;
+  font-weight: 680;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.story-stage .bubble {
+  position: absolute;
+  left: 6%;
+  bottom: 48%;
+  max-width: 55%;
+  padding: 9px 14px;
+  background: var(--paper);
+  font-size: clamp(15px, 2.5cqw, 18px);
+  font-weight: 760;
+  border-radius: 10px;
+  border: 2px solid;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  bottom: -10px;
+  left: calc(11cqw - 22px);
+  background: inherit;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.story-stage .bubble[data-safe=true] { background: var(--leaf) }
+
+.prop { position: absolute; translate: -50% -100%; transform-origin: 50% 100%; pointer-events: none }
+.prop img { width: 100%; position: relative }
+.prop.shadow::before { content: ""; background: #254f32; opacity: .6; position: absolute; inset: 89% -1% -3%; border-radius: 50% }
+.prop.broken { rotate: 70deg }
+.prop.flip { scale: -1 1 }
+.prop .watering-can { position: absolute; left: 67%; top: 60%; width: 65%; rotate: 29deg }
+.prop .rain { position: absolute; left: 126%; top: 81%; width: 25% }
+.placard {
+  position: absolute;
+  translate: -50% -100%;
+  white-space: nowrap;
+  font: 400 clamp(15px, 3.2cqw, 24px)/1 var(--display);
+  padding: 3px 7px;
+  background: var(--ink);
+  border-radius: 8px;
+  color: var(--paper);
+}
+.placard b { font-weight: 400 }
+.placard.note { background: #f8d370; border: 2px solid var(--ink); color: var(--ink) }
+.spray { position: absolute; overflow: visible; inset: 0; width: 100%; height: 100% }
+.prop.before { visibility: hidden }
+
+@keyframes greet {
+  25%, 75% { transform: scale(1.09,.83) rotate(6deg) }
+  50% { transform: translateY(-10%) }
+}
+@keyframes dinner {
+  0% { transform: translate(-20cqw,7cqw) }
+  25% { transform: translate(-15cqw,-1cqw) }
+  50% { transform: translate(-10cqw,3cqw) }
+  75% { transform: translate(-5cqw,-3cqw) }
+}
+@keyframes vanish { from { visibility: visible } to { visibility: hidden } }
+@keyframes reveal { from { visibility: hidden } to { visibility: visible } }
+@keyframes fold {
+  from { visibility: visible; transform: scaleY(1) }
+  to { visibility: hidden; transform: scaleY(.02) }
+}
+@keyframes pop { 0% { transform: scale(.05) } 75% { transform: scale(1.09) } }
+@keyframes munch { 30%, 70% { rotate: 12deg } 50% { rotate: -5deg } }
+@keyframes spill { to { transform: translate(16%,30%) } }
+@keyframes glint { 50% { opacity: 0 } }
+@keyframes spray { to { stroke-dashoffset: -16 } }
+
+/* A paused garden shows the punchline, including when motion starts disabled. */
+.garden:not(.still) .story-stage {
+  .nod { animation: greet .7s .1s steps(5) }
+  .hop { animation: dinner .68s .92s steps(14) backwards }
+  .before { animation: vanish 1.51s step-end both }
+  .fall { animation: fold .24s .8s steps(6) both }
+  .eaten { animation: reveal 1.51s step-end both }
+  .placard b:nth-child(2) { animation: reveal .65s step-end both }
+  .placard b:nth-child(3) { animation: reveal 1.3s step-end both }
+  .snack { animation: pop .26s steps(6) both, munch .7s steps(4) 2 }
+  .grow { animation: pop .26s steps(6) both }
+  .rain { animation: spill .3s steps(3) 12 }
+  .glint { animation: glint .52s steps(1) 7 }
+  .spray path { animation: spray .34s linear 12 }
+  .splash { animation: greet .7s steps(4) 5 }
+}
+
+.story-body { padding: 0 clamp(10px, 3.6cqw, 28px) 8px }
+.story-body nav { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 2px 0 12px }
+.picker { display: flex; gap: clamp(3px, 1cqw, 9px) }
+.picker button {
+  position: relative;
+  width: clamp(36px, 7.9cqw, 60px);
+  height: clamp(43px, 7.7cqw, 59px);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--earth);
+  display: grid;
+  place-items: center;
+}
+.picker img { width: 88%; max-width: 46px; pointer-events: none }
+.picker button[aria-pressed=true] { border-color: var(--leaf); background: #215951 }
+.picker button:hover { background: var(--line) }
+.picker button span {
+  font-weight: 900;
+  font-size: .875rem;
+  line-height: 17px;
+  color: var(--ink);
+  background: var(--leaf);
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 17px;
+  border-radius: 50%;
+}
+.story-count { display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: .9375rem; font-weight: 700; font-variant-numeric: tabular-nums }
+.story-count img { width: 24px }
+.story-copy { margin: 14px 0; min-height: 4.14em; font-size: clamp(1rem, 2.5cqw, 1.125rem); letter-spacing: -.01em }
+.story-copy strong { color: var(--leaf); font-weight: 800 }
+.story-copy p + p { font-size: .9375rem; color: var(--secondary); margin-top: 4px }
+.story-actions { display: flex; gap: 10px; flex-wrap: wrap }
+.story-actions button, .story-footer button { font-weight: 760; min-height: 44px }
+.story-actions button { border-radius: 10px; padding: 8px 16px; background: var(--line) }
+.story-actions .primary { background: var(--leaf); color: var(--ink); justify-content: center; gap: 9px }
+.story-actions .primary img { width: 22px }
+.story-actions button:hover { background: var(--paper); color: var(--ink) }
+.story-actions .story-next { margin-left: auto; background: none; padding-inline: 6px }
+.story-footer { display: flex; align-items: start; justify-content: space-between; font-size: .875rem; color: var(--secondary); gap: 8px; margin-top: 4px }
+.story-footer summary { cursor: pointer; padding: 12px 0; font-weight: 650 }
+.story-footer button { flex-shrink: 0 }
+.story-actions .story-next:hover, .story-footer :is(button, summary):hover { color: var(--leaf) }
+.story-footer p { font-size: .9375rem; margin-bottom: 10px; max-width: 69ch }
+.story-footer a { color: var(--leaf); font-size: .9375rem; text-decoration: underline; padding-bottom: 8px }
+@container (max-width: 580px) {
+  .story-stage { height: clamp(320px, 83cqw, 390px); --pixel: .396cqw; padding-top: 18px; background-image: url('/garden/hill.png') }
+  .story-stage .bubble { max-width: 82%; padding: 8px 11px }
+  .story-stage .request { max-width: 99% }
+  .story-count { display: none }
+  .story-body nav { padding-bottom: 10px }
+  .picker { width: 100%; justify-content: space-between; gap: 2px }
+  .picker button { width: 13.5%; height: clamp(44px, 12cqw, 54px) }
+  .picker img { width: 100% }
+  .story-actions { gap: 7px; font-size: .9375rem }
+  .story-actions button { padding: 7px 9px }
+  .story-actions .story-next { padding-inline: 1px; justify-content: center; min-width: 38px }
+  .story-actions .primary { gap: 5px }
+  .story-actions .primary img { width: 18px }
+  .story-copy { margin: 12px 0; min-height: 5.52em }
+  .story-footer:has(details[open]) { display: block }
+}
+@container (max-width: 430px) {
+  .story-actions .story-next span, .story-actions .primary img { display: none }
+}
+@container (max-width: 332px) {
+  .story-actions, .story-footer { font-size: .875rem; gap: 5px }
+  .story-actions button { padding-inline: 6px }
+}

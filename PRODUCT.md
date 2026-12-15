@@ -27,7 +27,7 @@ A visitor can try the garden, jump straight to the work or switch to a plain doc
 - React, TypeScript and Vite. Give project and contact text a server-rendered HTML fallback.
 - The garden uses original pixel art, WebGL2 and native HTML controls. A static scene must still support the interactions.
 - Maintain project descriptions and links in `src/content/site.ts`. Check public descriptions and owner-approved project evidence before publishing claims. Keep private work unlinked. Describe project maturity accurately.
-- The three plots rotate through twelve mistakes. Each planted rule protects against one mistake and adds flowers to the garden. Keep the rules in the visitor's browser.
+- The three plots rotate through nineteen mistakes, including seven animated stories. Each planted rule protects against one mistake and adds flowers to the garden. Keep the rules in the visitor's browser.
 - The checks use illustrative inputs. Label examples and distinguish them from measured production results. Never run user-supplied code.
 - The commit snapshot uses public default branches. Refresh it explicitly and keep normal builds independent of GitHub.
 - Run the build, lint and browser checks before shipping. Keep the design detector clean at 1280×800 and 390×844.

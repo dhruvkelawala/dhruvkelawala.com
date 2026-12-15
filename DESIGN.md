@@ -248,7 +248,7 @@ components:
 
 **Creative North Star: "The London Allotment"**
 
-Apple trees frame a London skyline. A gardener in a straw hat waters the grass. Each weed has its own face and a mistake to explain. Pulling one opens a small code review. A planted rule leaves flowers in the meadow and keeps that weed from returning.
+Apple trees frame a London skyline. A gardener in a straw hat waters the grass. Each weed has its own face and a mistake to explain. Pulling one opens a playable story or a small code review. A planted rule leaves flowers in the meadow and keeps that weed from returning.
 
 Keep the scenery rich and the reading surfaces quiet. Below the grass, illustrations introduce sections of work on deep green. Plain view brings the same project list and contact details onto ivory paper, with a short serif introduction.
 
@@ -306,7 +306,7 @@ Pixel steps define the art. Controls have rounded corners (10px), smaller insets
 
 ### Garden controls
 
-Three plots each hold one of four species. Each plot is a square button at least 48px across. Hover or keyboard focus lifts the plant and shows its hint. A single fix leaves a seed until the weed returns. Planting a rule replaces the weed with a bloom. Another species can take that spot while the new flowers stay in the meadow. The log keeps every planted rule available for replay.
+Three plots rotate through nineteen species. The first three open a story set in the meadow. Seven portraits let the visitor switch stories and a check mark shows which rules they have planted. The still scene shows the outcome of each action. Each plot is a square button at least 48px across. Hover or keyboard focus lifts the plant and shows its hint. A single fix leaves a seed until the weed returns. Planting a rule replaces the weed with a bloom. Another species can take that spot while the new flowers stay in the meadow. The log keeps every planted rule available for replay.
 
 Keep movement in discrete steps. Pulling takes 340ms, flowers open in 480ms and new weeds sprout over two seconds. Pause leaves a still scene with a "Next run" button. Reduced motion opens plain view by default and starts an explicitly chosen garden still. Sound starts off.
 

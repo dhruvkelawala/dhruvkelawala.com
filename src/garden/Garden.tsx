@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import Icon from '../Icons'
 import { beds, introduction } from '../content/site'
 import { chime } from './audio'
-import { checks, type Check } from './checks'
-import { advance, hasNextRun, readRules, startGarden, storageKey, tend, visitors, type GardenState } from './ecosystem'
+import StoryPanel from './StoryPanel'
+import { advance, hasNextRun, readRules, retry, startGarden, storageKey, tend, visitors, weeds, type GardenState, type Weed } from './ecosystem'
 import GardenLog from './GardenLog'
 import Scene from './Scene'
 
-type Panel = Check | 'log' | null
+type Panel = Weed | 'log' | null
 
 export default function Garden({ reduced }: { reduced: boolean }) {
   const [still, setStill] = useState(reduced)
@@ -15,18 +15,20 @@ export default function Garden({ reduced }: { reduced: boolean }) {
   const [pet, setPet] = useState(false)
   const [garden, setGarden] = useState(() => startGarden(readRules()))
   const [panel, setPanel] = useState<Panel>(null)
-  const [pulling, setPulling] = useState<Check | null>(null)
+  const [pulling, setPulling] = useState<Weed | null>(null)
   const [round, setRound] = useState(0)
   const [reward, setReward] = useState('')
   const [saved, setSaved] = useState(true)
   const area = useRef<HTMLElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const { rules, notice } = garden
-  const check = panel === 'log' ? null : panel
+  const item = panel === 'log' ? null : panel
+  const story = item && 'agent' in item ? item : null
+  const check = item && 'examples' in item ? item : null
   const planted = check && rules.includes(check.id)
   const result = check?.examples[round % check.examples.length]
   const firstWeed = rules.length ? -1 : garden.beds.findIndex(plot => plot.phase === 'weed' || plot.phase === 'sprout')
-  const complete = rules.length === checks.length
+  const complete = rules.length === weeds.length
 
   useEffect(() => {
     const section = area.current
@@ -54,9 +56,9 @@ export default function Garden({ reduced }: { reduced: boolean }) {
     const sheet = dialog.current
     if (!sheet) return
     if (panel) {
-      sheet.showModal()
+      if (!sheet.open) sheet.showModal()
       sheet.scrollTop = 0
-      sheet.querySelector('button')?.focus({ preventScroll: true })
+      if (!sheet.contains(document.activeElement)) sheet.querySelector('button')?.focus({ preventScroll: true })
     } else sheet.close()
   }, [panel])
 
@@ -65,16 +67,16 @@ export default function Garden({ reduced }: { reduced: boolean }) {
   }, [reward])
 
   useEffect(() => {
-    if (!notice) return
+    if (!notice || panel) return
     const timeout = setTimeout(() => setGarden(previous => ({ ...previous, notice: '' })), 4000)
     return () => clearTimeout(timeout)
-  }, [notice])
+  }, [notice, panel])
 
   function play(notes: number[]) {
     if (sound) chime(notes)
   }
 
-  function inspect(item: Check) {
+  function inspect(item: Weed) {
     const protectedPlant = rules.includes(item.id)
     play(protectedPlant ? [440, 660] : [330, 540, 220])
     setRound(1)
@@ -84,13 +86,13 @@ export default function Garden({ reduced }: { reduced: boolean }) {
     else setPanel(item)
   }
 
-  function fixOnce(item: Check) {
+  function fixOnce(item: Weed) {
     play([330, 262])
     setGarden({
       ...tend(garden, item, false),
       notice: still ? 'Fixed once. Choose Next run to try it again.' : 'Fixed once. The agent will try again in 6 seconds.',
     })
-    setPanel(null)
+    if ('examples' in item) setPanel(null)
   }
 
   function save(next: GardenState) {
@@ -103,12 +105,12 @@ export default function Garden({ reduced }: { reduced: boolean }) {
     }
   }
 
-  function plant(item: Check) {
+  function plant(item: Weed) {
     play([392, 494, 587, 784])
     const next = tend(garden, item, true)
     save(next)
     const visitor = visitors.find(v => v.at === next.rules.length)
-    setReward(visitor?.arrival ?? "This weed won't grow back.")
+    setReward(visitor?.arrival ?? (story ? '' : "This weed won't grow back."))
   }
 
   function nextRun() {
@@ -148,8 +150,8 @@ export default function Garden({ reduced }: { reduced: boolean }) {
         )
       })}
       <div className="garden-bar">
-        <button className="log-trigger" disabled={!!pulling} onClick={() => setPanel('log')} aria-label={`Garden log, ${rules.length} of ${checks.length} rules planted`}>
-          <Icon name="book" /> <span>Rules</span> {rules.length}/{checks.length}
+        <button className="log-trigger" disabled={!!pulling} onClick={() => setPanel('log')} aria-label={`Garden log, ${rules.length} of ${weeds.length} rules planted`}>
+          <Icon name="book" /> <span>Rules</span> {rules.length}/{weeds.length}
         </button>
         {still && hasNextRun(garden) && <button className="manual-run" disabled={!!pulling} onClick={nextRun}>Next run <Icon name="arrow" /></button>}
         <a href="#work" className="to-work">Explore my work <Icon name="down" /></a>
@@ -166,11 +168,14 @@ export default function Garden({ reduced }: { reduced: boolean }) {
         </div>
       </div>
       <div className="notice" role="status">{notice}</div>
-      <dialog ref={dialog} aria-labelledby="garden-title" onCancel={() => setPanel(null)}
+      <dialog ref={dialog} className={story ? 'story-dialog' : undefined} aria-labelledby="garden-title" onCancel={() => setPanel(null)}
         onClick={e => { if (e.target === e.currentTarget) setPanel(null) }}>
-        <div className="sheet">
+        <div className={story ? 'story-sheet' : 'sheet'}>
           <button aria-label="Close" className="close" onClick={() => setPanel(null)}><Icon name="close" /></button>
-          {panel === 'log' ? <GardenLog garden={garden} inspect={inspect} saved={saved}
+          {story ? <StoryPanel story={story} garden={garden} inspect={inspect}
+            plant={() => plant(story)} fix={() => fixOnce(story)} close={() => setPanel(null)}
+            retry={() => { play([392, 523]); setGarden(previous => retry(previous, story)) }}
+            reward={reward} saved={saved} /> : panel === 'log' ? <GardenLog garden={garden} inspect={inspect} saved={saved}
             nextRun={nextRun} reset={() => save(startGarden([]))} /> : check && <>
             <h2 id="garden-title"><img src={`/garden/${planted ? 'bloom' : check.id}.png`} alt="" />{check.name}</h2>
             {!planted && <p className="quip">“{check.quip}”</p>}
@@ -182,7 +187,7 @@ export default function Garden({ reduced }: { reduced: boolean }) {
             <p>{check.lesson}</p>
             {planted && result ? <>
               <p className="verdict" role="status"><Icon name="check" /> {result.label} · {result.valid ? 'Allowed' : 'Blocked'}</p>
-              <p className="fine">{complete ? 'All ' + checks.length + ' rules planted. Your garden is in full bloom.' :
+              <p className="fine">{complete ? 'All ' + weeds.length + ' rules planted. Your garden is in full bloom.' :
                 reward ? 'Rule planted. ' + reward : 'Run the check again to try a different action.'} {!saved && 'This change lasts until you reload.'}</p>
               <div className="actions">
                 <button className="primary" onClick={() => setPanel(null)}>Back to garden</button>
